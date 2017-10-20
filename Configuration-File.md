@@ -2,10 +2,8 @@ Pipeline execution is controlled by the BioLockJ configuration file.  The follow
 
 Configuration file templates for each supported classifier can be found [here]( https://github.com/mikesioda/BioLockJ/tree/master/resources/config_templates ).    
 
- 
 | Property| Description |
 | :--- | :--- |
-
 | *cluster.batchCommand* | The command to submit jobs on the cluster |
 | *cluster.downloadDir* | A directory on the local workstation where the *cluster.downloadModule* will be downloaded |
 | *cluster.downloadModule* | The email notification will include an scp command to download this BioModule outputDir |
