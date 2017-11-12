@@ -1,4 +1,4 @@
-Pipeline execution is controlled by the BioLockJ configuration file.  The following list of properties are used to define all runtime parameters, software dependancies, and external inputs.  Properties are defined as name-value pairs or for list properties, as comma separated lists.
+Pipeline execution is determined by the BioLockJ configuration file.  The following properties are used to define the application parameters, external dependencies, report format, and pipeline inputs.  Properties are defined as name-value pairs or for list properties, as comma separated lists.
 
 Configuration file templates for each supported classifier can be found [here]( https://github.com/mikesioda/BioLockJ/tree/master/resources/config_templates ).    
 
