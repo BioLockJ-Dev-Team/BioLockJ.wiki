@@ -1,99 +1,142 @@
-Pipeline execution is determined by the BioLockJ configuration file.  The following properties are used to define the application parameters, external dependencies, report format, and pipeline inputs.  Properties are defined as name-value pairs or for list properties, as comma separated lists.
+Pipeline execution is controlled by a single configuration file, which is passed to BioLockJ as a runtime parameter.  All properties can be configured in one file however the use of default configuration files can often improve the portability, maintainability, and readability of the project specific configuration files.  Our recommended approach is as follows:   
 
-Configuration file templates for each supported classifier can be found [here]( https://github.com/mikesioda/BioLockJ/tree/master/resources/config_templates ).    
+#### 1. Use [standard.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/standard.properties?raw=true) to assign universal default values:
+*  Set input, mail, report, & R properties
 
+#### 2. Use [cluster.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/copperhead.properties?raw=true) to assign envionment specific defaults 
+*  Set cluster & script properties
+*  Set *project.defaultProps* = [standard.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/standard.properties?raw=true)
+*  Override [standard.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/standard.properties?raw=true) as needed
+
+#### 3. Create a new configuration file for each pipeline to assign project specific properties:
+*  Set BioModule execution order
+*  Set *project.defaultProps* = [cluster.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/copperhead.properties?raw=true)
+*  Override [cluster.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/copperhead.properties?raw=true) and as needed
+*  Classifier specific templates can be found [here]( https://github.com/msioda/BioLockJ/tree/master/resources/config/template ).  
+
+Configuration files contain all system properties, program inputs, cutoff values, external dependencies, and format specifications used during pipeline execution.  A copy of each configuration file is stored in the pipeline root directory to serve as primary project documentation.  Configuration settings are also output to the log file as a duplicate reference to help ensure pipeline results can be reproduced in the future.  
+
+Properties are defined as name-value pairs (list-values are comma separated) with leading and trailing whitespace is removed) so "propName=x,y" is equivalent to "propName = x, y".
+
+## Summary of Properties
 | Property| Description |
-| :--- | :--- |
+| :-- | :-- |
 | *cluster.batchCommand* | The command to submit jobs on the cluster |
-| *cluster.downloadDir* | A directory on the local workstation where the *cluster.downloadModule* will be downloaded |
-| *cluster.downloadModule* | The email notification will include an scp command to download this BioModule outputDir |
+| *cluster.classifierHeader* | Job script header to define # of nodes, # of cores, RAM, walltime, etc. by the  [ClassifierModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/classifier/ClassifierModule.html).  If undefined, *cluster.jobHeader* will be used instead | 
 | *cluster.host* | Cluster host address |
-| *cluster.modules* | List of modules to load before execution.  Adds “module load” command to bash scripts. |
-| *cluster.params* | Include in header of scripts submitted on cluster |
-| *cluster.validateParams* | Options: Y/N.  If Y, validate procs=*script.numThreads* |
-| *exe.awk* | Executable awk command |
-| *exe.bowtie* | Executable bowtie2 command |
-| *exe.bowtieParams* | Optional bowtie2 parameters |
+| *cluster.jobHeader* | Job script header to define # of nodes, # of cores, RAM, walltime, etc. |
+| *cluster.modules* | List of modules to load before execution.  Adds “module load” command to bash scripts |
+| *cluster.numClassifierThreads* | Integer value passed to [ClassifierModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/classifier/ClassifierModule.html) if it has a number of threads parameter.  If undefined, *script.numThreads* will be used instead  Useful because classifiers often require more resources than other modules |
+| *cluster.runJavaAsScriptModule* | Options: Y/N.  If Y, each [JavaModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/JavaModule.html) will instantiate a clone of the application in direct mode on a job node via a single worker script to avoid overworking the head node where BioLockJ is deployed |
+| *cluster.validateParams* | Options: Y/N.  If Y, validate *cluster.jobHeader*/*cluster.classifierHeader* "ppn:" or "procs:" value matches *script.numThreads*/*cluster.numClassifierThreads* |
+|  |  |
+| *demux.barcodeUseReverseCompliment* | Use reverse compliment of *metadata.barcodeColumn* if *demux.strategy* = barcode_in_header or barcode_in_seq. |
+| *demux.strategy* | Options: barcode_in_header, barcode_in_seq, id_in_header, do_not_demux.<br> Set the [Demultiplexer](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/Demultiplexer.html) strategy.  If using barcodes, they must be provided in the *metadata.filePath* with in column name defined by *metadata.barcodeColumn*. |
+|  |  |
+| *exe.awk* | Define executable awk command, if default "awk" is not included in your $PATH |
+| *exe.bowtie2* | Define executable bowtie2 command, if default "bowtie2" is not included in your $PATH | |
+| *exe.bowtie2Params* | Optional bowtie2 parameters used by [SlimmClassifier](https://msioda.github.io/BioLockJ/docs/biolockj/module/classifier/wgs/SlimmClassifier.html)  |
 | *exe.classifier* | Classifier executable command |
 | *exe.classifierParams* | Optional classifier parameters, excluding parameters generated by BioLockJ (input files, output files, numThreads, etc. ) |
-| *exe.gzip* | Executable gzip command |
-| *exe.java* | Executable java command |
-| *exe.pear* | Executable pear command |
+| *exe.gzip* | Define executable gzip command, if default "gzip" is not included in your $PATH |
+| *exe.java* | Define executable java command, if default "java" is not included in your $PATH |
+| *exe.pear* | Define executable pear command, if default "pear" is not included in your $PATH  |
 | *exe.pearParams* | Optional pear parameters |
-| *exe.python* | Executable python command |
-| *exe.rScript* | Executable RScript command |
-| *exe.samtools* | Executable samtools command |
-| *exe.vsearch* | Executable vsearch command |
+| *exe.python* | Define executable python command, if default "python" is not included in your $PATH |
+| *exe.Rscript* | Define executable Rscript command, if default "Rscript" is not included in your $PATH |
+| *exe.samtools* | Define executable samtools command, if default "samtools" is not included in your $PATH |
+| *exe.vsearch* | Define executable vsearch command, if default "vsearch" is not included in your $PATH |
 | *exe.vsearchParams* | Optional vsearch parameters |
-| *input.columnDelim* | Define column delimiter for *input.metadata* |
-| *input.commentDelim* | Define how comments are indicated in metadata |
-| *input.demultiplex* | If *input.demultiplex*=Y, provide 1st character in the sequence header after ID |
-| *input.dirs* | Must contain files expected by the first module executed.  Multiple directories must be comma-separated. |
-| *input.forwardFileSuffix* | File name suffix to indicate a forward read |
-| *input.ignoreFiles* | Files listed here will be ignored if found in input.dirs.  Multiple files must be comma-separated. |
-| *input.metadata* | Metadata file path, must have unique column headers |
-| *input.nullValue* | Define how null values are represented in metadata |
-| *input.pairedReads* | Options: Y/N.  If Y, file names must include *input.forwardFileSuffix* or *input.reverseFileSuffix* |
-| *input.rarefyMax* | Randomly select maximum number of sequences per sample |
-| *input.rarefyMin* | Discard samples without minimum number of sequences  |
-| *input.reverseFileSuffix* | File name suffix to indicate a reverse read |
-| *input.trimPrefix* | For files named by Sample ID, provide the prefix preceding the ID to trim when extracting Sample ID. If *input.demultiplex*=Y, provide any characters in the sequence header preceding the ID. For fastq, typically “@” |
-| *input.trimSeqPath* | Path to file containing one primer sequence per line. | 
-| *input.trimSuffix* | For files named by Sample ID, provide the suffix after the ID, often this is just the file extension.  Do not include read direction indicators listed in *input.forwardFileSuffix/reverseFileSuffix*. If *input.demultiplex*=Y, provide 1st character in the sequence header after ID, for fastq, typically “:” char |
-| *kraken.db* | Path to Kraken database |
-| *mail.encryptedPassword* | Encrypted password from email.from account.  If BioLockJ is passed a 2nd parameter (in addition to the config file), the 2nd parameter should be the clear-text password.  The password will be encrypted and stored in the prop file for future use.  **WARNING: Base64 encryption is only a trivial roadblock for malicious users.  This functionality is intended merely to keep clear-text passwords out of the configuration files and should only be used with a disposable email.from account.** |
+| | |
+| *input.dirPaths* | List of directories containing pipeline input files |
+| *input.ignoreFiles* | List of files to ignore if found in * input.dirPaths* |
+| *input.seqMaxLen* | Maximum accepted length of sequence read |
+| *input.seqMinLen* | Minimum accepted length of sequence read |
+| *input.suffixFw* | File name suffix to indicate a forward read |
+| *input.suffixRv* | File name suffix to indicate a reverse read |
+| *input.trimPrefix* | For files named by Sample ID, provide the prefix preceding the ID to trim when extracting Sample ID.  For multiplexed sequences, provide any characters in the sequence header preceding the ID. For fastq, this value could be “@” if the sample ID was added to the header immediately after the "@" symbol. |
+| *input.trimSuffix* | For files named by Sample ID, provide the suffix after the ID, often this is just the file extension.  Do not include read direction indicators listed in *input.suffixFw/input.suffixRv*. For multiplexed sequences, provide 1st character in the sequence header found after every embedded Sample ID.  If undefined, “_” is used as the default end-of-sample-ID delimiter. |
+| | |
+| *java.timeout* | Sets # minutes before direct Java module script will time out and fail |
+| | |
+| *kraken.db* | Path to [KRAKEN](http://ccb.jhu.edu/software/kraken/) database |
+| | |
+| *mail.encryptedPassword* | Encrypted password from email.from account.  If BioLockJ is passed a 2nd parameter (in addition to the config file), the 2nd parameter should be the clear-text password.  The password will be encrypted and stored in the prop file for future use.  **WARNING: Base64 encryption is only a trivial roadblock for malicious users.  This functionality is intended merely to keep clear-text passwords out of the configuration files and should only be used with a disposable *email.from* account.** |
 | *mail.from* | Notification emails sent from this account, provided *email.encryptedPassword* is valid |
+| *mail.smtp.auth* | Options: Y/N. Set the SMTP authorization property |
 | *mail.smtp.host* | Email SMTP Host |
 | *mail.smtp.port* | Email SMTP Host |
-| *mail.smtp.auth* | Options: Y/N. Set the SMTP authorization property. |
-| *mail.smtp.starttls.enable* | Options: Y/N. Set the SMTP start TLS property. |
+| *mail.smtp.starttls.enable* | Options: Y/N. Set the SMTP start TLS property |
 | *mail.to* | Comma-separated email recipients list |
-| *project.copyInput* | Options: Y/N.  If Y, copy input.dirs into the project directory |
+| | |
+| *metadata.barcodeColumn* | Metadata column name containing the barcode used for demultiplexing |
+| *metadata.columnDelim* | Define column delimiter for *metadata.filePath* file, default = *tab* |
+| *metadata.commentChar* | Define how comments are indicated in *metadata.filePath* file, default = "" |
+| *metadata.filePath* | Metadata file path, must have unique column headers |
+| *metadata.nullValue* | Define how null values are represented in metadata |
+| | |
+| *project.allowImplicitModules* | Options: Y/N.  If Y, implicit modules can be directly added to pipeline via the Config file |
+| *project.copyInput* | Options: Y/N.  If Y, copy *input.dirPaths* into a new directory under the project root directory |
+| *project.defaultModuleDemultiplexer* | Assign module to demultiplex datasets.  Default = [Demultiplexer](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/Demultiplexer.html) |
+| *project.defaultModuleFastaConverter* | Assign module to convert fastq sequence files into fasta format when required.  Default = [AwkFastaConverter](https://msioda.github.io/BioLockJ/docs/biolockj/module/seq/AwkFastaConverter.html) |
+| *project.defaultModuleSeqMerger* | Assign module to merge paired reads when required.  Default = [PearMergeReads](https://msioda.github.io/BioLockJ/docs/biolockj/module/seq/PearMergeReads.html) |
 | *project.defaultProps* | Path to a default BioLockJ configuration file containing default property values that are overridden if defined in the primary configuration file  |
 | *project.deleteTempFiles* | Options: Y/N.  If Y, delete module temp dirs after execution |
+| *project.downloadDir* | The pipeline summary includes an scp command for the user to download the pipeline analysis if executed on a cluster server.  This property defines the target directory on the users workstation to which the analysis will be downloaded. |
+| *project.env* | Options: aws, cluster, local.  Describes runtime environment |
 | *project.logLevel* | Options: DEBUG, INFO, WARN, ERROR.  Determines Java log level sensitivity |
-| *project.name*| Each pipeline execution generates a timestamped directory: *project.name*_yyyyMondd  |
-| *project.rootDir* | Parent directory for BioLockJ project pipeline directories |
-| *qiime.alphaDiversityMetrics* | Options listed online: [scikit-bio.org](scikit-bio.org/docs/latest/generated/skbio.diversity.alpha.html) |
-| *qiime.removeChimeras* | Options: Y/N.  If Y, remove chimeras after open or de novo OTU picking using *exe.vsearch* |
-| *r.adjPvalsScope* | Options: GLOBAL, LOCAL, TAXA, ATTRIBUTE.  Used to set the p.adjust "n" parameter for how many simultaneous p-value calculations |
-| *r.attributeLabelSize* | Sets the size of metadata attribute names in PDF reports |
-| *r.baseColor* | This is the base color used for labels & headings in the PDF report |
-| *r.bottomRowAdj* | Sets PDF report plot label position |
+| *project.runDocker* | Options: Y/N.  If Y, Docker will be used to run modules. |
+|  |  |
+| *qiime.alphaMetrics* | Options listed online: [scikit-bio.org](scikit-bio.org/docs/latest/generated/skbio.diversity.alpha.html) |
+| *qiime.removeChimeras* | Options: Y/N.  If Y, remove chimeras after open or de novo OTU picking using  *exe.vsearch* |
+|  |  |
+| *r.colorBase* | This is the base color used for labels & headings in the PDF report |
+| *r.colorHighlight* | This color is used to highlight significant OTU plot titles |
+| *r.colorPoint* | Sets the color of scatterplot and strip-chart plot points |
 | *r.debug* | Options: Y/N.  If Y, will generate R Script log files  |
-| *r.filterAttributes* | Ordered list of attributes to report on in R script |
-| *r.filterOperators* | Ordered list of logical operators to apply to *r.filterAttributes* |
-| *r.filterNaAttributes* | Filter out rows with "NA" values for these attributes in R |
-| *r.filterValues* | Ordered list of values to compare with *r.filterAttributes* |
-| *r.headingLabelSize* | Sets the size of histogram & boxplot headings in PDF reports |
-| *r.highlightColor* | This color is used to highlight significant attributes |
-| *r.leftColAdj* | Sets PDF report plot label position |
-| *r.nominalData* | R script adds nominal statistical models for the listed metadata attributes  |
-| *r.numericData* | R script adds numeric statistical models for the listed metadata attributes  |
-| *r.numHistogramBreaks* | Number of breaks in P-value histograms output by R script |
-| *r.pAdjMethod* | Sets the p.adjust "method" parameter |
+| *r.excludeFields* | List metadata columns to exclude from R script reports |
+| *r.filterFields* | Ordered list of metadata fields that together with *r.filterOperators* and *r.filterValues* are used to filter OTU-metadata tables in generated R script reports |
+| *r.filterNaFields* | Filter out rows with "NA" values for these fields in R |
+| *r.filterOperators* | Ordered list of logical operators to apply to *r.filterFields* |
+| *r.filterValues* | Ordered list of values to compare with *r.filterFields* |
+| *r.nominalFields* | Explicitly override default field type assignment to model as a nominal field in R |
+| *r.numericFields* | Explicitly override default field type assignment to model as a numeric field in R |
 | *r.pch* | Sets R plot pch parameter for PDF report |
 | *r.plotWidth* | Sets PDF report plot label maximum width |
-| *r.pointColor* | Sets the color of scatterplot points |
-| *r.pvalCutoff* | Sets p-value cutoff used to assign label *r.highlightColor* |
+| *r.pvalCutoff* | Sets p-value cutoff used to assign label *r.colorHighlight* |
 | *r.pValFormat* | Sets the format used in R sprintf() function |
 | *r.rareOtuThreshold* | If >1, R will filter OTUs below value provided.  If <1, R will interperate the value as a percentage and discard OTUs not found in at least that percentage of samples |
-| *r.rightColAdj* | Sets PDF report plot label position |
-| *r.timeout* | # minutes before R Script times out |
-| *r.topRowAdj* | Sets PDF report plot label position |
+| *r.reportFields* | Override field used to explicitly list metadata columns to report in the R scripts.  If left undefined, all columns are reported |
+| *r.saveRData* | Options: Y/N.  If Y, all R script generating BioModules will save R Session data to the module output directory to a file using the extension ".RData" |
+| *r.timeout* | Sets # minutes before R Script will time out and fail |
+| | |
+| *rMds.numAxis* | Sets # MDS axis to plot |
+| *rMds.reportFields* | Override field used to explicitly list metadata columns to build MDS plots.  If left undefined, all columns are reported |
+|  |  |
+| *rStats.pAdjustScope* | Options: GLOBAL, LOCAL, TAXA, ATTRIBUTE.  Used to set the p.adjust "n" parameter for how many simultaneous p-value calculations |
+| *rStats.pAdjustMethod* | Sets the p.adjust "method" parameter |
+|  |  |
+| *rarefier.max* | Randomly select maximum number of sequences per sample |
+| *rarefier.min* | Discard samples without minimum number of sequences  |
+|  |  |
 | *rdp.minThresholdScore* | Required RDP minimum threshold score for valid OTUs |
-| *report.addGenusToSpeciesName* | Options: Y/N.  If Y, ParserModule adds genus prefix to species name in output files |
-| *report.fullTaxonomyNames* | Options: Y/N.  If Y, use full taxonomy names in output files |
+|  |  |
 | *report.logBase* | Options: 10/e.  If e, use natural log (base e), otherwise use log base 10 |
-| *report.minOtuCount* | ParserModule ignores OTU counts below min count |
+| *report.minOtuCount* | [ParserModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/ParserModule.html) ignores OTU counts below this minimum number per sample when building raw count tabes |
+| *report.minOtuThreshold* | [ParserModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/ParserModule.html) ignores OTU counts if the total OTU count for all samples falls below this minimum number  when building raw count tabes |
 | *report.numHits* | Options: Y/N.  If Y, and add Num_Hits to metadata |
 | *report.numReads* | Options: Y/N.  If Y, and add Num_Reads to metadata |
 | *report.taxonomyLevels* | Options: domain, phylum, class, order, family, genus, species.  Generate reports for listed taxonomy levels |
-| *report.useGenusFirstInitial* | Options: Y/N.  If Y, ParserModule adds genus 1st initial prefix to species name in output tables |
-| *script.batchSize* | Number of sequence files to process per script |
-| *script.chmodCommand* | Command to grant script execute permissions |
+|  |  |
+| *script.batchSize* | Number of sequence files to process per worker script |
+| *script.defaultHeader* | Used to set shebang line to define scripts as bash executables, such as "#!/bin/bash" |
 | *script.exitOnError* | Options: Y/N.  If Y, program exits if any script failures occur, otherwise failures logged to failure directory |
-| *script.numThreads* | Passed to number of threads parameter in classifier |
-| *script.runOnCluster* | Options: Y/N.  If Y, cluster properties is required |
-| *slimm.db* | Path to SLIMM database |
+| *script.numThreads* | Integer value passed to any module that takes a number of threads parameter |
+| *script.permissions* | Command to grant script execute permissions |
+|  |  |
+| *slimm.db* | Path to [SLIMM](http://github.com/seqan/slimm/wiki) database |
 | *slimm.refGenomeIndex* | Path the bowtie2 reference genome index |
+|  |  |
+| *trimPrimers.filePath* | Path to file containing one primer sequence per line. | 
+| *trimPrimers.requirePrimer* | Options: Y/N. If Y, [TrimPrimers](https://msioda.github.io/BioLockJ/docs/biolockj/module/seq/TrimPrimers.html) will discard reads that do not include a primer sequence. |
+|  |  |

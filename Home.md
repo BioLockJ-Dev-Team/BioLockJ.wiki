@@ -1,19 +1,23 @@
-# Welcome to the BioLockJ wiki!
----
-This software generates and executes bash scripts to preprocess raw sequence data, assign taxonomy, and output standardized OTU raw count and relative abundance tables.  If a metadata is provided, generate R scripts to report significant metadata-OTU associations for both parametric and non-parametric univariate statistical models, which are assigned based on data type.
+#### BioLockJ optimizes your bioinformatics pipeline and organize your metagenomics analysis.  
+*  Modular design logically partitions analysis and expedites failure recovery
+*  Automated script generation eliminates syntax errors and ensures uniform execution
+*  Standardized OTU abundance tables facilitate analysis across datasets
+*  Batch properties encourage parallelization on the cluster job queue
+*  [[Configuration]] file consolidates project details into a principal reference document (and can reproduce analysis)
+* [BioModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/BioModule.html) interface provides a flexible mechanism for adding new functionality
 
-To deploy this Java application, [download the JAR file](https://github.com/mikesioda/BioLockJ/tree/master/dist), at least one classifier, and the classifier's [software dependencies](https://github.com/mikesioda/BioLockJ/wiki/Software-Dependencies).  
+### Setting up Your Pipeline
+add tutorial links here
 
-![alt text](https://github.com/mikesioda/BioLockJ/blob/master/doc/img/BioLockJ_Flowchart.png "BioLockJ System Diagram")
----
-### To launch BioLockJ, pass the configuration file to run.sh
----
-Example: 
-* ./run.sh ./resources/config_templates/rdpTemplate.properties
----
-### To restarting a failed pipeline, add a 2nd parameter ("restart" or "r")
----
-Examples:
-* ./run.sh ./resources/config_templates/rdpTemplate.properties r
-* ./run.sh ./resources/config_templates/rdpTemplate.properties restart
+### BioModule Packages
+| Package | Description | 
+| :--- | :--- | 
+| [[module.classifier]] | The classifier package contains the [ClassifierModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/classifier/ClassifierModule.html) interface, its default implementation [ClassifierModuleImpl](https://msioda.github.io/BioLockJ/docs/biolockj/module/classifier/ClassifierModuleImpl.html) , and [RDP](http://rdp.cme.msu.edu/classifier/classifier.jsp), [QIIME](http://qiime.org), [KRAKEN](http://ccb.jhu.edu/software/kraken/), [MetPhlAn](http://bitbucket.org/biobakery/metaphlan2), & [SLIMM](http://github.com/seqan/slimm/wiki) classifier modules.   These modules output tables with OTU counts for each sample at each taxonomy level configured in *report.taxonomyLevels*. | 
+| [[module.implicit]] | The implicit package contains modules that are added to user pipelines if BioLockJ deems them necessary based on pipeline input and configuration.  These modules are ignored if found in the Config file until the override property is enabled: *project.allowImplicitModules*=Y. | 
+| [[module.r]] | The r package generates R scripts to calculate statistics and build data visualizations based on OTU abundance tables. | 
+| [[module.report]] | The report package modules are used to normalize OTU abundance tables, merge them with the metadata, and generate reports and notifications. | 
+| [[module.seq]] | The seq package contains a collection of modules used to prepare sequence files and/or metadata prior to classification. | 
 
+### BioModule Interface
+- BioModules are Java classes that implement the the [biolockj.module.BioModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/BioModule.html) interface.
+- All modules inherit (directly or indirectly) from the default implementation [biolockj.module.BioModuleImpl](https://msioda.github.io/BioLockJ/docs/biolockj/module/BioModuleImpl.html)

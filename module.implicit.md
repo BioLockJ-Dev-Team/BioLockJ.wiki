@@ -1,0 +1,9 @@
+**[biolockj.module.implicit](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/package-summary.html)** modules are added to BioLockJ pipelines automatically if needed.<br>Implicit modules are ignored if included in the Config file unless *project.allowImplicitModules=Y*<br><br>  This package contains 3 sub-packages:<br>
+1. [[module.implicit.parser]] contains [ParserModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/ParserModule.html) interface & [ParserModuleImpl](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/ParserModuleImpl.html) superclass.
+1. [[module.implicit.parser.r16s]] contains 16S parser modules.
+1. [[module.implicit.parser.wgs]] contains WGS parser modules.
+
+| Module | Config | Description | 
+| :--- | :--- | :--- | 
+| [Demultiplexer](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/Demultiplexer.html) |   *demux.barcodeInHeader*<br> *demux.barcodeUseReverseCompliment*<br> *demux.doNotDemultiplex*<br> *demux.useBarcode*<br> *metadata.barcodeColumn*<br> *metadata.filePath* | Demultiplex samples into separate files for each sample. | 
+| [ImportMetadata](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/ImportMetadata.html) | *metadata.columnDelim*<br> *metadata.commentChar*<br> *metadata.filePath*<br> *metadata.nullValue* | Required 1st module in every pipeline.<br>  If *metadata.filePath* is undefined, a new metadata file will be created with only a single column "SAMPLE_ID".<br>  The imported file is converted to required BioLockJ metadata format: tab-delimited, with unique column headers, and empty cells are now populated with *metadata.nullValue* or "NA" if undefined. | 

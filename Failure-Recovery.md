@@ -1,13 +1,26 @@
----
-**Failed pipelines can be restarted after addressing the root cause**
+### 4. Failed Pipelines
+* Failed pipelines can be restarted to save the progress made by successfully completed modules.
 
-To determine the root cause of the failure:
+* Check the BioLockJ execution summary after any failure occurs via the blj_summary command. 
 
-*  Review the notification email for Java stack trace & script failure details
+* Review the BioLockJ log file in your pipeline root directory.  This is the most complete source of information on pipeline execution and may contain useful error messages that help resolve the root cause of the failure.
 
-*  Check project log file for additional context 
+* If your pipeline directory is not created, you likely have invalid file paths or missing/invalid properties
 
-*  If R failures occur, execute the scp command found in the notification the email to download the taxonomy tables, R script, & R debug log files.  Review the log files, and run the R script locally to investigate.
+  - Check the FATAL_ERROR file your $HOME directory.  This is where BioLockJ saves error messages for failures occurring prior to the creation of your pipeline root directory.
 
-*  Fix the problem and resume your pipeline by adding "r" or "restart" (not case sensitive) when calling run.sh
+        > cat "$HOME/biolockj_FATAL_ERROR_*"
 
+  - The most common culprits are:  
+    + *project.defaultProps*
+    + Missing/invalid $BLJ_PROJ directory set by the [install](https://github.com/msioda/BioLockJ/blob/master/install?raw=true) script
+
+        > echo $BLJ_PROJ
+
+* Failures that occur in a module/script are not logged to the Java log file since these run outside of the Java application.  The module/failure directory may have an empty indicator file that informs either the sample ID or bash script line that failed.
+
+*  If the failed module was running bash script on the cluster, check the module/qsub directory for the cluster job output and error files which may contain additional information. 
+
+* To restart a failed pipeline, add -r parameter:
+
+       > biolockj -r $CONFIG_PATH
