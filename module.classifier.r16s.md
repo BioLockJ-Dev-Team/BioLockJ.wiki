@@ -8,7 +8,7 @@
 | [RdpClassifier](https://msioda.github.io/BioLockJ/docs/biolockj/module/classifier/r16s/RdpClassifier.html) | *exe.java* | Classify 16s samples with [RDP](http://rdp.cme.msu.edu/classifier/classifier.jsp).  | 
 
 
-### Typical [QIIME](http://qiime.org) Pipeline
+### Typical QIIME Pipeline
 *  The following pipeline is generated from the Config file: [chinaQiimeClosedPaired.properties]( https://github.com/msioda/BioLockJ/blob/master/resources/config/china/r16s/chinaQiimeClosedPaired.properties?raw=true).
 *  Only 6 BioModules are listed in the Config file
 *  The pipeline executes 15 BioModules at runtime after 6 implicit and 3 dependent modules are added by the system.
