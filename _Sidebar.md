@@ -11,7 +11,6 @@
 [[FAQ]]<br>
 ### BioModule Packages<br>
 [[module.classifier.r16s]]<br>
-[[module.classifier.r16s.qiime]]<br>
 [[module.classifier.wgs]]<br>
 [[module.implicit]]<br>
 [[module.implicit.parser.r16s]]<br>
