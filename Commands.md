@@ -1,3 +1,5 @@
+### BioLockJ commands are located under $BLJ/script
+
 | Command | Description |
 | :-- | :-- |
 | **[biolockj](https://github.com/msioda/BioLockJ/blob/master/script/biolockj?raw=true)** [config_path] | Start a pipeline using the [[Configuration]] properties in [config_path].<br>Pipeline output directory is created under [$BLJ_PROJ](https://github.com/msioda/BioLockJ/blob/master/script/blj_config?raw=true). |
