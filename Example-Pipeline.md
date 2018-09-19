@@ -50,7 +50,7 @@ The default Config file [copperhead.properties](https://github.com/msioda/BioLoc
 ![alt text](https://github.com/msioda/BioLockJ/blob/master/docs/example/samplePipeline.png "Sample Pipeline")
 
 #### Step 3: Review Pipeline Summary
-  - Run the [blj_summary](https://github.com/msioda/BioLockJ/blob/master/dist/blj_summary?raw=true)  command to review the pipeline execution summary.
+  - Run the [blj_summary](https://github.com/msioda/BioLockJ/blob/master/script/blj_summary?raw=true)  command to review the pipeline execution summary.
 
         > blj_summary
 
@@ -58,7 +58,7 @@ The default Config file [copperhead.properties](https://github.com/msioda/BioLoc
 
 
 #### Step 4: Download R Reports
-  - Run the [blj_scp](https://github.com/msioda/BioLockJ/blob/master/dist/blj_scp?raw=true) command to get the command needed to download the analysis. 
+  - Run the [blj_scp](https://github.com/msioda/BioLockJ/blob/master/script/blj_scp?raw=true) command to get the command needed to download the analysis. 
 
         > blj_scp
         > scp -rp msioda@hpc.uncc.edu:/nobackup/afodor_research/msioda/blj_v1.0/chinaKrakenFullDB_2018Apr09/4_RReport/output ~/projects/downloads/chinaKrakenFullDB_2018Apr09

@@ -6,7 +6,7 @@
 * See [[Configuration]]
 ---
 ### 3. Start Your 1st Pipeline
-* To start your pipeline, pass your [[Configuration]] file path $CONFIG_PATH to the [biolockj](https://github.com/msioda/BioLockJ/blob/master/dist/biolockj?raw=true) command: 
+* To start your pipeline, pass your [[Configuration]] file path $CONFIG_PATH to the [biolockj](https://github.com/msioda/BioLockJ/blob/master/script/biolockj?raw=true) command: 
 
        > biolockj $CONFIG_PATH
         ============================================================
@@ -15,14 +15,14 @@
         BioLockJ started successfully!
         ============================================================
 
-* Verify [biolockj](https://github.com/msioda/BioLockJ/blob/master/dist/biolockj?raw=true) command output is accurate:
+* Verify [biolockj](https://github.com/msioda/BioLockJ/blob/master/script/biolockj?raw=true) command output is accurate:
    - BioLockJ JAR file path is valid 
    - BioLockJ [[Configuration]] file path is valid
    - Verify message "BioLockJ started successfully!" is printed.
 
 ---
 ### 4. Check Pipeline Status 
-* Check pipeline progress by tailing the pipeline Java log file with [goblj](https://github.com/msioda/BioLockJ/blob/master/dist/blj_go?raw=true) and [blj_log](https://github.com/msioda/BioLockJ/blob/master/dist/blj_log?raw=true):
+* Check pipeline progress by tailing the pipeline Java log file with [goblj](https://github.com/msioda/BioLockJ/blob/master/script/blj_go?raw=true) and [blj_log](https://github.com/msioda/BioLockJ/blob/master/script/blj_log?raw=true):
 
        > blj_go   # Go to your newest pipeline
        > blj_log  # Tail pipeline log file 

@@ -10,7 +10,7 @@
 * Look in the error message found in $HOME/biolockj_FATAL_ERROR_* for a reference to one of your Config file parameters, the most common culprit is:  
 
   - *project.defaultProps*
-  - $BLJ_PROJ misconfigured in /dist/blj_config
+  - $BLJ_PROJ misconfigured in /script/blj_config
 
 ---
 ### Q: How should I configure *input properties* for a demultiplexed dataset?
