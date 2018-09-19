@@ -2,7 +2,7 @@
 *  Modular design logically partitions analysis and expedites failure recovery
 *  Automated script generation eliminates syntax errors and ensures uniform execution
 *  Standardized OTU abundance tables facilitate analysis across datasets
-*  Batch properties encourage parallelization on the cluster job queue
+*  Batch scripts take advantage of parallelization on the cluster job queue
 *  [[Configuration]] file consolidates project details into a principal reference document (and can reproduce analysis)
 * [BioModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/BioModule.html) interface provides a flexible mechanism for adding new functionality
 
