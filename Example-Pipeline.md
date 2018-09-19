@@ -83,13 +83,8 @@ The default Config file [copperhead.properties](https://github.com/msioda/BioLoc
 #### Open chinaKrakenFullDB_Log10_genus.pdf
 
   - The report begins with the unadjusted P-Value Distributions:
-![alt text](https://github.com/msioda/BioLockJ/blob/master/docs/example/sampleHistograms.png "Example P-value Histograms")
   - Since *r.numHistogramBreaks=20* so the 1st bar represents the p-values < 0.05.  The ruralUrban attribute appears significant, as indicated by the high number p-values < 0.05.
   - For each OTU, a bar-chart or scatterplot is output with adjusted parametric and non-parametric p-values formatted using in the plot header.  
-
-![alt text](https://github.com/msioda/BioLockJ/blob/master/docs/example/samplePlots.png "Example OTU-Metadata Plots")
-
-
   - The p-value format is defined by *r.pValFormat*.
   - The p-adjust method is defined by *rStats.pAdjustMethod*.
   - P-values that meet the *r.pvalCutoff* threshold are highlighted with *r.colorHighlight*.
