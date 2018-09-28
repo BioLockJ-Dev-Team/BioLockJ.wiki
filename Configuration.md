@@ -95,10 +95,6 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *r.colorPoint* | Sets the color of scatterplot and strip-chart plot points |
 | *r.debug* | Options: Y/N.  If Y, will generate R Script log files  |
 | *r.excludeFields* | List metadata columns to exclude from R script reports |
-| *r.filterFields* | Ordered list of metadata fields that together with *r.filterOperators* and *r.filterValues* are used to filter OTU-metadata tables in generated R script reports |
-| *r.filterNaFields* | Filter out rows with "NA" values for these fields in R |
-| *r.filterOperators* | Ordered list of logical operators to apply to *r.filterFields* |
-| *r.filterValues* | Ordered list of values to compare with *r.filterFields* |
 | *r.nominalFields* | Explicitly override default field type assignment to model as a nominal field in R |
 | *r.numericFields* | Explicitly override default field type assignment to model as a numeric field in R |
 | *r.pch* | Sets R plot pch parameter for PDF report |
