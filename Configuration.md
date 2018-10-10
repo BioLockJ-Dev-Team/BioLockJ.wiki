@@ -85,6 +85,7 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *project.downloadDir* | The pipeline summary includes an scp command for the user to download the pipeline analysis if executed on a cluster server.  This property defines the target directory on the users workstation to which the analysis will be downloaded. |
 | *project.env* | Options: aws, cluster, local.  Describes runtime environment |
 | *project.logLevel* | Options: DEBUG, INFO, WARN, ERROR.  Determines Java log level sensitivity |
+| *project.permissions* | Set chmod -R command security bits on pipeline root directory (Ex. 770) |
 | *project.runDocker* | Options: Y/N.  If Y, Docker will be used to run modules. |
 |  |  |
 | *qiime.alphaMetrics* | Options listed online: [scikit-bio.org](scikit-bio.org/docs/latest/generated/skbio.diversity.alpha.html) |
@@ -128,7 +129,7 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *script.defaultHeader* | Used to set shebang line to define scripts as bash executables, such as "#!/bin/bash" |
 | *script.exitOnError* | Options: Y/N.  If Y, program exits if any script failures occur, otherwise failures logged to failure directory |
 | *script.numThreads* | Integer value passed to any module that takes a number of threads parameter |
-| *script.permissions* | Command to grant script execute permissions |
+| *script.permissions* | Set chmod command security bits on generated scripts (Ex. 770) |
 |  |  |
 | *slimm.db* | Path to [SLIMM](http://github.com/seqan/slimm/wiki) database |
 | *slimm.refGenomeIndex* | Path the bowtie2 reference genome index |
