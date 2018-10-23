@@ -60,7 +60,6 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *java.timeout* | Sets # minutes before direct Java module script will time out and fail |
 | | |
 | *kraken.db* | Path to [KRAKEN](http://ccb.jhu.edu/software/kraken/) database |
-| | |
 | *kraken2.db* | Path to 2 [KRAKEN](http://ccb.jhu.edu/software/kraken/MANUAL.html) database |
 | | |
 | *mail.encryptedPassword* | Encrypted password from email.from account.  If BioLockJ is passed a 2nd parameter (in addition to the config file), the 2nd parameter should be the clear-text password.  The password will be encrypted and stored in the prop file for future use.  **WARNING: Base64 encryption is only a trivial roadblock for malicious users.  This functionality is intended merely to keep clear-text passwords out of the configuration files and should only be used with a disposable *email.from* account.** |
