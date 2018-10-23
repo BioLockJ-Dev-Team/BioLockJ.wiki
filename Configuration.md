@@ -127,7 +127,6 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 |  |  |
 | *script.batchSize* | Number of sequence files to process per worker script |
 | *script.defaultHeader* | Used to set shebang line to define scripts as bash executables, such as "#!/bin/bash" |
-| *script.exitOnError* | Options: Y/N.  If Y, program exits if any script failures occur, otherwise failures logged to failure directory |
 | *script.numThreads* | Integer value passed to any module that takes a number of threads parameter |
 | *script.permissions* | Set chmod command security bits on generated scripts (Ex. 770) |
 |  |  |
