@@ -30,7 +30,7 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *cluster.runJavaAsScriptModule* | Options: Y/N.  If Y, each [JavaModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/JavaModule.html) will instantiate a clone of the application in direct mode on a job node via a single worker script to avoid overworking the head node where BioLockJ is deployed |
 | *cluster.validateParams* | Options: Y/N.  If Y, validate *cluster.jobHeader*/*cluster.classifierHeader* "ppn:" or "procs:" value matches *script.numThreads*/*cluster.numClassifierThreads* |
 |  |  |
-| *demux.barcodeUseReverseCompliment* | Use reverse compliment of *metadata.barcodeColumn* if *demux.strategy* = barcode_in_header or barcode_in_seq. |
+| *demux.barcodeUseReverseCompliment* | Options: Y/N. Use reverse compliment of *metadata.barcodeColumn* if *demux.strategy* = barcode_in_header or barcode_in_seq. |
 | *demux.strategy* | Options: barcode_in_header, barcode_in_seq, id_in_header, do_not_demux.<br> Set the [Demultiplexer](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/Demultiplexer.html) strategy.  If using barcodes, they must be provided in the *metadata.filePath* with in column name defined by *metadata.barcodeColumn*. |
 |  |  |
 | *exe.awk* | Define executable awk command, if default "awk" is not included in your $PATH |
@@ -50,6 +50,7 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | | |
 | *input.dirPaths* | List of directories containing pipeline input files |
 | *input.ignoreFiles* | List of files to ignore if found in * input.dirPaths* |
+| *input.requireCompletePairs* | Options: Y/N.  Stop pipeline if any unpaired FW or RV read sequence file is found |
 | *input.seqMaxLen* | Maximum accepted length of sequence read |
 | *input.seqMinLen* | Minimum accepted length of sequence read |
 | *input.suffixFw* | File name suffix to indicate a forward read |
@@ -75,6 +76,8 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *metadata.commentChar* | Define how comments are indicated in *metadata.filePath* file, default = "" |
 | *metadata.filePath* | Metadata file path, must have unique column headers |
 | *metadata.nullValue* | Define how null values are represented in metadata |
+| *metadata.required* | Options: Y/N.  Require every sequence file has a corresponding row in metadata file |
+| *metadata.useEveryRow* | Options: Y/N.  Requires every metadata row to have a corresponding sequence file |
 | | |
 | *project.allowImplicitModules* | Options: Y/N.  If Y, implicit modules can be directly added to pipeline via the Config file |
 | *project.copyInput* | Options: Y/N.  If Y, copy *input.dirPaths* into a new directory under the project root directory |
