@@ -5,7 +5,7 @@
 
 #### 2. Verify the release contents
 
-![alt text](https://github.com/msioda/BioLockJ/blob/master/resources/img/release_contents_v1.0.png "biolock_v1_0.tar.gz contents")
+(https://github.com/msioda/BioLockJ/blob/master/resources/img/release_contents_v1.0.png "biolock_v1_0.tar.gz contents")
 
 #### 3. Install the software [[Dependencies]] required by the modules you wish to include in your pipeline.
 
