@@ -3,12 +3,12 @@ Pipeline execution is controlled by a single configuration file, which is passed
 #### 1. Use [standard.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/standard.properties?raw=true) to assign universal default values:
 *  Set input, mail, report, & R properties
 
-#### 2. Use [cluster.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/copperhead.properties?raw=true) to assign envionment specific defaults 
+#### 1. Use [cluster.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/copperhead.properties?raw=true) to assign envionment specific defaults 
 *  Set cluster & script properties
 *  Set *project.defaultProps* = [standard.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/standard.properties?raw=true)
 *  Override [standard.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/standard.properties?raw=true) as needed
 
-#### 3. Create a new configuration file for each pipeline to assign project specific properties:
+#### 1. Create a new configuration file for each pipeline to assign project specific properties:
 *  Set BioModule execution order
 *  Set *project.defaultProps* = [cluster.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/copperhead.properties?raw=true)
 *  Override [cluster.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/copperhead.properties?raw=true) and as needed
