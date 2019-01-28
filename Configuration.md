@@ -86,6 +86,7 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *project.defaultModuleSeqMerger* | Assign module to merge paired reads when required.  Default = [PearMergeReads](https://msioda.github.io/BioLockJ/docs/biolockj/module/seq/PearMergeReads.html) |
 | *project.defaultProps* | Path to a default BioLockJ configuration file containing default property values that are overridden if defined in the primary configuration file  |
 | *project.deleteTempFiles* | Options: Y/N.  If Y, delete module temp dirs after execution |
+| *project.description * | description of your project/configuration file |
 | *project.downloadDir* | The pipeline summary includes an scp command for the user to download the pipeline analysis if executed on a cluster server.  This property defines the target directory on the users workstation to which the analysis will be downloaded. |
 | *project.env* | Options: aws, cluster, local.  Describes runtime environment |
 | *project.logLevel* | Options: DEBUG, INFO, WARN, ERROR.  Determines Java log level sensitivity |
