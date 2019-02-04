@@ -74,7 +74,7 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *metadata.barcodeColumn* | Metadata column name containing the barcode used for demultiplexing |
 | *metadata.columnDelim* | Define column delimiter for *metadata.filePath* file, default = *tab* |
 | *metadata.commentChar* | Define how comments are indicated in *metadata.filePath* file, default = "" |
-| *metadata.fileNameColumn* | File name (simple name, not file path) used to identify each sample. Standard default: "InputFileName". Using this column in the metadata overrides the use of input.trimPreifx and input.trimSuffix. For paired reads, give the forward read file and use input.suffixFw and input.suffixRv to link to the reverse file.|
+| *metadata.fileNameColumn* | Column in metadata file giving file names used to identify each sample. Standard default: "InputFileName". Values should be simple names, not file paths, and unique to each sample. Using this column in the metadata overrides the use of input.trimPreifx and input.trimSuffix. For paired reads, give the forward read file and use input.suffixFw and input.suffixRv to link to the reverse file.|
 | *metadata.filePath* | Metadata file path, must have unique column headers |
 | *metadata.nullValue* | Define how null values are represented in metadata |
 | *metadata.required* | Options: Y/N.  Require every sequence file has a corresponding row in metadata file |
