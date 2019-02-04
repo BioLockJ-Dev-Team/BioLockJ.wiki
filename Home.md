@@ -1,4 +1,4 @@
-#### BioLockJ optimizes your bioinformatics pipeline and organize your metagenomics analysis.  
+#### BioLockJ optimizes your bioinformatics pipeline and metagenomics analysis.  
 *  Modular design logically partitions analysis and expedites failure recovery
 *  Automated script generation eliminates syntax errors and ensures uniform execution
 *  Standardized OTU abundance tables facilitate analysis across datasets
