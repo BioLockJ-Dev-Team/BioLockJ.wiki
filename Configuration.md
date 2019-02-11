@@ -105,7 +105,6 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *r.nominalFields* | Explicitly override default field type assignment to model as a nominal field in R |
 | *r.numericFields* | Explicitly override default field type assignment to model as a numeric field in R |
 | *r.pch* | Sets R plot pch parameter for PDF report |
-| *r.plotWidth* | Sets PDF report plot label maximum width |
 | *r.pvalCutoff* | Sets p-value cutoff used to assign label *r.colorHighlight* |
 | *r.pValFormat* | Sets the format used in R sprintf() function |
 | *r.rareOtuThreshold* | If >1, R will filter OTUs below value provided.  If <1, R will interperate the value as a percentage and discard OTUs not found in at least that percentage of samples |
@@ -113,11 +112,21 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *r.saveRData* | Options: Y/N.  If Y, all R script generating BioModules will save R Session data to the module output directory to a file using the extension ".RData" |
 | *r.timeout* | Sets # minutes before R Script will time out and fail |
 | | |
-| *rMds.numAxis* | Sets # MDS axis to plot |
-| *rMds.reportFields* | Override field used to explicitly list metadata columns to build MDS plots.  If left undefined, all columns are reported |
+| *r_PlotMds.numAxis* | Sets # MDS axis to plot |
+| *r_PlotMds.distance* | distance metric for calculating MDS (default: bray) |
+| *r_PlotMds.reportFields* | Override field used to explicitly list metadata columns to build MDS plots.  If left undefined, all columns are reported |
 |  |  |
-| *rStats.pAdjustScope* | Options: GLOBAL, LOCAL, TAXA, ATTRIBUTE.  Used to set the p.adjust "n" parameter for how many simultaneous p-value calculations |
-| *rStats.pAdjustMethod* | Sets the p.adjust "method" parameter |
+| *r_CalculateStats.pAdjustScope* | Options: GLOBAL, LOCAL, TAXA, ATTRIBUTE.  Used to set the p.adjust "n" parameter for how many simultaneous p-value calculations |
+| *r_CalculateStats.pAdjustMethod* | Sets the p.adjust "method" parameter |
+|  |  |
+| *r_PlotEffectSize.parametricPval* | Options: Y/N. If Y, the parametric p-value is used when determining which taxa to include in the plot and which should get a (*).  If N (default), the non-parametric p-value is used. |
+| *r_PlotEffectSize.disablePvalAdjustment* | Options: Y/N. If Y, the non-adjusted p-value is used when determining which taxa to include in the plot and which should get a (*).  If N (default), the adjusted p-value is used. |
+| *r_PlotEffectSize.excludePvalAbove* | Options: [0,1], Taxa with a p-value above this value are excluded from the plot. |
+| *r_PlotEffectSize.taxa* | Override other criteria for selecting which taxa to include in the plot by specifying wich taxa should be included |
+| *r_PlotEffectSize.maxNumTaxa* | Each plot is given one page. This is the maximum number of bars to include in each one-page plot. |
+| *r_PlotEffectSize.disableCohensD* | Options: Y/N. If N (default), produce plots for binary attributes showing effect size calculated as Cohen's d. If Y, skip this plot type. |
+| *r_plotEffectSize.disableRSquared* | Options: Y/N. If N (default), produce plots showing effect size calculated as the r-squared value. If Y, skip this plot type. |
+| *r_plotEffectSize.disableFoldChange* | Options: Y/N. If N (default), produce plots for binary attributes showing the fold change. If Y, skip this plot type. |
 |  |  |
 | *rarefier.max* | Randomly select maximum number of sequences per sample |
 | *rarefier.min* | Discard samples without minimum number of sequences  |
