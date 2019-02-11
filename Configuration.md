@@ -128,8 +128,8 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *r_plotEffectSize.disableRSquared* | Options: Y/N. If N (default), produce plots showing effect size calculated as the r-squared value. If Y, skip this plot type. |
 | *r_plotEffectSize.disableFoldChange* | Options: Y/N. If N (default), produce plots for binary attributes showing the fold change. If Y, skip this plot type. |
 |  |  |
-| *rarefier.max* | Randomly select maximum number of sequences per sample |
-| *rarefier.min* | Discard samples without minimum number of sequences  |
+| *rarefySeqs.max* | Randomly select maximum number of sequences per sample |
+| *rarefySeqs.min* | Discard samples without minimum number of sequences  |
 |  |  |
 | *rdp.minThresholdScore* | Required RDP minimum threshold score for valid OTUs |
 |  |  |
