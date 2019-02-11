@@ -3,5 +3,6 @@
 | Module | Config | Description | 
 | :--- | :--- | :--- | 
 | [KrakenParser](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/wgs/KrakenParser.html) | N/A | Build OTU tables from [KRAKEN](http://ccb.jhu.edu/software/kraken/) mpa-format reports. | 
+| [Kraken2Parser](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/wgs/Kraken2Parser.html) | N/A | Build OTU tables from [KRAKEN 2](https://ccb.jhu.edu/software/kraken2/) mpa-format reports. | 
 | [MetaphlanParser](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/wgs/MetaphlanParser.html) |  N/A | Build OTU tables from [MetaPhlAn](http://bitbucket.org/biobakery/metaphlan2) reports.  | 
 | [SlimmParser](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/wgs/SlimmParser.html) | N/A | Build OTU tables from [SLIMM](http://github.com/seqan/slimm/wiki) reports. |
