@@ -17,5 +17,7 @@
 [[module.implicit.parser.wgs]]<br>
 [[module.implicit.qiime]]<br>
 [[module.report]]<br>
+[[module.report.otu]]<br>
 [[module.report.r]]<br>
+[[module.report.taxa]]<br>
 [[module.seq]]<br>
