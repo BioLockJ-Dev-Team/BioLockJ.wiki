@@ -4,11 +4,11 @@ https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-017-0338-7
 #### Step 1: Prepare BioLockJ Config File
 The BioLockJ project Config [chinaKrakenFullDB.properties]( https://github.com/msioda/BioLockJ/blob/master/resources/config/china/wgs/chinaKrakenFullDB.properties?raw=true) lists 5 BioModules to run (lines 3-7) + 13 properties:  
 
-      #BioModule biolockj.module.seq.RegisterNumReads
+      #BioModule biolockj.module.implicit.RegisterNumReads
       #BioModule biolockj.module.classifier.wgs.KrakenClassifier
-      #BioModule biolockj.module.report.Normalizer
-      #BioModule biolockj.module.r.BuildPvalHistograms
-      #BioModule biolockj.module.r.BuildOtuPlots
+      #BioModule biolockj.module.report.taxa.NormalizeTaxaTables
+      #BioModule biolockj.module.report.r.R_PlotPvalHistograms
+      #BioModule biolockj.module.report.r.R_PlotOtus
 
 In addition to the 5 listed BioModules, 4  additional implicit BioModules will also run: 
 
