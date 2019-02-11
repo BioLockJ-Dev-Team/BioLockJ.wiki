@@ -16,6 +16,6 @@
 [[module.implicit.parser.r16s]]<br>
 [[module.implicit.parser.wgs]]<br>
 [[module.implicit.qiime]]<br>
-[[module.r]]<br>
 [[module.report]]<br>
+[[module.report.r]]<br>
 [[module.seq]]<br>
