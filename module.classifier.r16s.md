@@ -21,7 +21,7 @@
 1. Select 1 OTU picking module [ [QiimeClosedRefClassifier](https://msioda.github.io/BioLockJ/docs/biolockj/module/classifier/r16s/QiimeClosedRefClassifier.html) / [QiimeDeNovoClassifier](https://msioda.github.io/BioLockJ/docs/biolockj/module/classifier/r16s/QiimeDeNovoClassifier.html) / [QiimeOpenRefClassifier](https://msioda.github.io/BioLockJ/docs/biolockj/module/classifier/r16s/QiimeOpenRefClassifier.html) ]
     * Each runs [add_qiime_labels.py](http://qiime.org/scripts/add_qiime_labels.html) to create the required multiplexed input file before calling the OTU picking script.
     * Each outputs 1+ otu_table.biom files.
-1.  [MergeOtuTables](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/qiime/MergeOtuTables.html) is a post-requisite module after [QiimeClosedRefClassifier](https://msioda.github.io/BioLockJ/docs/biolockj/module/classifier/r16s/QiimeClosedRefClassifier.html) (if selected) used to combine batched output into a single otu_table.biom file.
+1.  [MergeQiimeOtuTables](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/qiime/MergeOtuTables.html) is a post-requisite module after [QiimeClosedRefClassifier](https://msioda.github.io/BioLockJ/docs/biolockj/module/classifier/r16s/QiimeClosedRefClassifier.html) (if selected) used to combine batched output into a single otu_table.biom file.
     * Cannot be run after other OTU picking modules.
     * Only necessary if #samples > script.batchSize. 
 1. [QiimeClassifier](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/qiime/QiimeClassifier.html) is an implicit post-requisite module that runs after the OTU-picking module to produce taxonomy-level OTU reports.
