@@ -2,7 +2,7 @@
 
 | Module | Config | Description | 
 | :--- | :--- | :--- | 
-| [CompileOtuCounts](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/otu/CompileOtuCounts.html) | TODO | TODO | 
-| [RarefyOtuCounts](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/otu/RarefyOtuCounts.html) | TODO | TODO | 
-| [RemoveLowOtuCounts](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/otu/RemoveLowOtuCounts.html) | TODO | TODO | 
-| [RemoveScarceOtuCounts](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/otu/RemoveScarceOtuCounts.html) | TODO | TODO | 
+| [CompileOtuCounts](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/otu/CompileOtuCounts.html) | | Compiles the counts from all OTU count files into a single summary OTU count file containing OTU counts for the entire dataset | 
+| [RarefyOtuCounts](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/otu/RarefyOtuCounts.html) | *rarefyOtuCounts.iterations*<br> *rarefyOtuCounts.lowAbundantCutoff*<br> *rarefyOtuCounts.quantile*<br> *rarefyOtuCounts.removeSamplesBelowQuantile*<br>  | Applies a mean iterative post-OTU classification rarefication algorithm so that each output sample will have approximately the same number of OTUs. | 
+| [RemoveLowOtuCounts](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/otu/RemoveLowOtuCounts.html) | *removeLowOtuCounts.minOtuCount* | Remove low OTU counts | 
+| [RemoveScarceOtuCounts](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/otu/RemoveScarceOtuCounts.html) | *removeScarceOtuCounts.cutoffPct* | Removes OTUs that are not found in enough samples. | 

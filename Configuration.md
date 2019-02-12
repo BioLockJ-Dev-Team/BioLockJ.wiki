@@ -128,10 +128,19 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *r_plotEffectSize.disableRSquared* | Options: Y/N. If N (default), produce plots showing effect size calculated as the r-squared value. If Y, skip this plot type. |
 | *r_plotEffectSize.disableFoldChange* | Options: Y/N. If N (default), produce plots for binary attributes showing the fold change. If Y, skip this plot type. |
 |  |  |
+| *rarefyOtuCounts.iterations* | Positive integer. The number of iterations to randomly select the *rarefyOtuCounts.quantile* of OTUs |
+| *rarefyOtuCounts.lowAbundantCutoff* | Minimum percentage of samples that must contain an OTU. |
+| *rarefyOtuCounts.quantile* | Quantile for rarefication. The number of OTUs/sample are ordered, all samples with more OTUs than the quantile sample are subselected without replacement until they have the same number of OTUs as the quantile sample |
+| *rarefyOtuCounts.removeSamplesBelowQuantile* | Options: Y/N. If Y, all samples below the *rarefyOtuCounts.quantile* quantile sample are removed |
+|  |  |
 | *rarefySeqs.max* | Randomly select maximum number of sequences per sample |
 | *rarefySeqs.min* | Discard samples without minimum number of sequences  |
 |  |  |
 | *rdp.minThresholdScore* | Required RDP minimum threshold score for valid OTUs |
+|  |  |
+| *removeLowOtuCounts.minOtuCount* | Minimum number of OTUs allowed, if a count less that this value is found, it is set to 0. |
+|  |  |
+| *removeScarceOtuCounts.cutoffPct* | Minimum percentage of samples that must contain an OTU for it to be kept. |
 |  |  |
 | *report.logBase* | Options: 10/e.  If e, use natural log (base e), otherwise use log base 10 |
 | *report.minOtuCount* | [ParserModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/ParserModule.html) ignores OTU counts below this minimum number per sample when building raw count tabes |
