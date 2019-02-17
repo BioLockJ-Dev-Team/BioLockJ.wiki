@@ -20,7 +20,7 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 
 ## Summary of Properties
 | Property| Description |
-| :-- | :-- |
+| :--- | :--- |
 | *cluster.batchCommand* | The command to submit jobs on the cluster |
 | *cluster.classifierHeader* | Job script header to define # of nodes, # of cores, RAM, walltime, etc. by the  [ClassifierModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/classifier/ClassifierModule.html).  If undefined, *cluster.jobHeader* will be used instead | 
 | *cluster.host* | Cluster host address |
