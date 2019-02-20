@@ -116,8 +116,8 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *r_PlotEffectSize.taxa* | Override other criteria for selecting which taxa to include in the plot by specifying wich taxa should be included |
 | *r_PlotEffectSize.maxNumTaxa* | Each plot is given one page. This is the maximum number of bars to include in each one-page plot. |
 | *r_PlotEffectSize.disableCohensD* | Options: Y/N. If N (default), produce plots for binary attributes showing effect size calculated as Cohen's d. If Y, skip this plot type. |
-| *r_plotEffectSize.disableRSquared* | Options: Y/N. If N (default), produce plots showing effect size calculated as the r-squared value. If Y, skip this plot type. |
-| *r_plotEffectSize.disableFoldChange* | Options: Y/N. If N (default), produce plots for binary attributes showing the fold change. If Y, skip this plot type. |
+| *r_PlotEffectSize.disableRSquared* | Options: Y/N. If N (default), produce plots showing effect size calculated as the r-squared value. If Y, skip this plot type. |
+| *r_PlotEffectSize.disableFoldChange* | Options: Y/N. If N (default), produce plots for binary attributes showing the fold change. If Y, skip this plot type. |
 |  |  |
 | *rarefyOtuCounts.iterations* | Positive integer. The number of iterations to randomly select the *rarefyOtuCounts.quantile* of OTUs |
 | *rarefyOtuCounts.lowAbundantCutoff* | Minimum percentage of samples that must contain an OTU. |
