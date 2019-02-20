@@ -22,13 +22,11 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | Property| Description |
 | :--- | :--- |
 | *cluster.batchCommand* | The command to submit jobs on the cluster |
-| *cluster.classifierHeader* | Job script header to define # of nodes, # of cores, RAM, walltime, etc. by the  [ClassifierModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/classifier/ClassifierModule.html).  If undefined, *cluster.jobHeader* will be used instead | 
 | *cluster.host* | Cluster host address |
 | *cluster.jobHeader* | Job script header to define # of nodes, # of cores, RAM, walltime, etc. |
 | *cluster.modules* | List of modules to load before execution.  Adds “module load” command to bash scripts |
-| *cluster.numClassifierThreads* | Integer value passed to [ClassifierModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/classifier/ClassifierModule.html) if it has a number of threads parameter.  If undefined, *script.numThreads* will be used instead  Useful because classifiers often require more resources than other modules |
 | *cluster.runJavaAsScriptModule* | Options: Y/N.  If Y, each [JavaModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/JavaModule.html) will instantiate a clone of the application in direct mode on a job node via a single worker script to avoid overworking the head node where BioLockJ is deployed |
-| *cluster.validateParams* | Options: Y/N.  If Y, validate *cluster.jobHeader*/*cluster.classifierHeader* "ppn:" or "procs:" value matches *script.numThreads*/*cluster.numClassifierThreads* |
+| *cluster.validateParams* | Options: Y/N.  If Y, validate *cluster.jobHeader* "ppn:" or "procs:" value matches *script.numThreads* |
 |  |  |
 | *demux.barcodeUseReverseCompliment* | Options: Y/N. Use reverse compliment of *metadata.barcodeColumn* if *demux.strategy* = barcode_in_header or barcode_in_seq. |
 | *demux.strategy* | Options: barcode_in_header, barcode_in_seq, id_in_header, do_not_demux.<br> Set the [Demultiplexer](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/Demultiplexer.html) strategy.  If using barcodes, they must be provided in the *metadata.filePath* with in column name defined by *metadata.barcodeColumn*. |
@@ -51,14 +49,10 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *input.dirPaths* | List of directories containing pipeline input files |
 | *input.ignoreFiles* | List of files to ignore if found in * input.dirPaths* |
 | *input.requireCompletePairs* | Options: Y/N.  Stop pipeline if any unpaired FW or RV read sequence file is found |
-| *input.seqMaxLen* | Maximum accepted length of sequence read |
-| *input.seqMinLen* | Minimum accepted length of sequence read |
 | *input.suffixFw* | File name suffix to indicate a forward read |
 | *input.suffixRv* | File name suffix to indicate a reverse read |
 | *input.trimPrefix* | For files named by Sample ID, provide the prefix preceding the ID to trim when extracting Sample ID.  For multiplexed sequences, provide any characters in the sequence header preceding the ID. For fastq, this value could be “@” if the sample ID was added to the header immediately after the "@" symbol. |
 | *input.trimSuffix* | For files named by Sample ID, provide the suffix after the ID, often this is just the file extension.  Do not include read direction indicators listed in *input.suffixFw/input.suffixRv*. For multiplexed sequences, provide 1st character in the sequence header found after every embedded Sample ID.  If undefined, “_” is used as the default end-of-sample-ID delimiter. |
-| | |
-| *java.timeout* | Sets # minutes before direct Java module script will time out and fail |
 | | |
 | *kraken.db* | Path to [KRAKEN](http://ccb.jhu.edu/software/kraken/) database |
 | *kraken2.db* | Path to 2 [KRAKEN](http://ccb.jhu.edu/software/kraken/MANUAL.html) database |
@@ -80,19 +74,16 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *metadata.required* | Options: Y/N.  Require every sequence file has a corresponding row in metadata file |
 | *metadata.useEveryRow* | Options: Y/N.  Requires every metadata row to have a corresponding sequence file |
 | | |
-| *project.allowImplicitModules* | Options: Y/N.  If Y, implicit modules can be directly added to pipeline via the Config file |
 | *project.copyInput* | Options: Y/N.  If Y, copy *input.dirPaths* into a new directory under the project root directory |
 | *project.defaultModuleDemultiplexer* | Assign module to demultiplex datasets.  Default = [Demultiplexer](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/Demultiplexer.html) |
 | *project.defaultModuleFastaConverter* | Assign module to convert fastq sequence files into fasta format when required.  Default = [AwkFastaConverter](https://msioda.github.io/BioLockJ/docs/biolockj/module/seq/AwkFastaConverter.html) |
 | *project.defaultModuleSeqMerger* | Assign module to merge paired reads when required.  Default = [PearMergeReads](https://msioda.github.io/BioLockJ/docs/biolockj/module/seq/PearMergeReads.html) |
 | *project.defaultProps* | Path to a default BioLockJ configuration file containing default property values that are overridden if defined in the primary configuration file  |
 | *project.deleteTempFiles* | Options: Y/N.  If Y, delete module temp dirs after execution |
-| *project.description* | description of your project/configuration file |
 | *project.downloadDir* | The pipeline summary includes an scp command for the user to download the pipeline analysis if executed on a cluster server.  This property defines the target directory on the users workstation to which the analysis will be downloaded. |
 | *project.env* | Options: aws, cluster, local.  Describes runtime environment |
 | *project.logLevel* | Options: DEBUG, INFO, WARN, ERROR.  Determines Java log level sensitivity |
 | *project.permissions* | Set chmod -R command security bits on pipeline root directory (Ex. 770) |
-| *project.runDocker* | Options: Y/N.  If Y, Docker will be used to run modules. |
 |  |  |
 | *qiime.alphaMetrics* | Options listed online: [scikit-bio.org](scikit-bio.org/docs/latest/generated/skbio.diversity.alpha.html) |
 | *qiime.removeChimeras* | Options: Y/N.  If Y, remove chimeras after open or de novo OTU picking using  *exe.vsearch* |
@@ -138,13 +129,7 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 |  |  |
 | *rdp.minThresholdScore* | Required RDP minimum threshold score for valid OTUs |
 |  |  |
-| *removeLowOtuCounts.minOtuCount* | Minimum number of OTUs allowed, if a count less that this value is found, it is set to 0. |
-|  |  |
-| *removeScarceOtuCounts.cutoffPct* | Minimum percentage of samples that must contain an OTU for it to be kept. |
-|  |  |
 | *report.logBase* | Options: 10/e.  If e, use natural log (base e), otherwise use log base 10 |
-| *report.minOtuCount* | [ParserModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/ParserModule.html) ignores OTU counts below this minimum number per sample when building raw count tabes |
-| *report.minOtuThreshold* | [ParserModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/ParserModule.html) ignores OTU counts if the total OTU count for all samples falls below this minimum number  when building raw count tabes |
 | *report.numHits* | Options: Y/N.  If Y, and add Num_Hits to metadata |
 | *report.numReads* | Options: Y/N.  If Y, and add Num_Reads to metadata |
 | *report.taxonomyLevels* | Options: domain, phylum, class, order, family, genus, species.  Generate reports for listed taxonomy levels |
