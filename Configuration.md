@@ -28,8 +28,8 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *cluster.runJavaAsScriptModule* | Options: Y/N.  If Y, each [JavaModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/JavaModule.html) will instantiate a clone of the application in direct mode on a job node via a single worker script to avoid overworking the head node where BioLockJ is deployed |
 | *cluster.validateParams* | Options: Y/N.  If Y, validate *cluster.jobHeader* "ppn:" or "procs:" value matches *script.numThreads* |
 |  |  |
-| *demux.barcodeUseReverseCompliment* | Options: Y/N. Use reverse compliment of *metadata.barcodeColumn* if *demux.strategy* = barcode_in_header or barcode_in_seq. |
-| *demux.strategy* | Options: barcode_in_header, barcode_in_seq, id_in_header, do_not_demux.<br> Set the [Demultiplexer](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/Demultiplexer.html) strategy.  If using barcodes, they must be provided in the *metadata.filePath* with in column name defined by *metadata.barcodeColumn*. |
+| *demultimplexer.barcodeUseReverseCompliment* | Options: Y/N. Use reverse compliment of *metadata.barcodeColumn* if *demultimplexer.strategy* = barcode_in_header or barcode_in_seq. |
+| *demultimplexer.strategy* | Options: barcode_in_header, barcode_in_seq, id_in_header, do_not_demux.<br> Set the [Demultiplexer](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/Demultiplexer.html) strategy.  If using barcodes, they must be provided in the *metadata.filePath* with in column name defined by *metadata.barcodeColumn*. |
 |  |  |
 | *exe.awk* | Define executable awk command, if default "awk" is not included in your $PATH |
 | *exe.bowtie2* | Define executable bowtie2 command, if default "bowtie2" is not included in your $PATH | |
