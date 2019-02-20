@@ -10,16 +10,19 @@
 [API](https://msioda.github.io/BioLockJ/docs)<br>
 [[FAQ]]<br>
 ### BioModule Packages<br>
-####[[module.classifier]]<br>
+[[module.classifier]]<br>
 [[module.classifier.r16s]]<br>
-[[module.classifier.qiime]]<br>
 [[module.classifier.wgs]]<br>
-####[[module.implicit]]<br>
+
+[[module.implicit]]<br>
+[[module.implicit.parser]]<br>
 [[module.implicit.parser.r16s]]<br>
 [[module.implicit.parser.wgs]]<br>
 [[module.implicit.qiime]]<br>
-**[[module.report]]**<br>
+
+[[module.report]]<br>
 [[module.report.otu]]<br>
 [[module.report.r]]<br>
-[[module.report.taxa]]<br><br>
+[[module.report.taxa]]<br>
+
 [[module.seq]]<br>

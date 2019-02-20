@@ -1,7 +1,9 @@
-**[biolockj.module.implicit](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/package-summary.html)** modules are added to BioLockJ pipelines automatically if needed.<br>Implicit modules are ignored if included in the Config file unless *project.allowImplicitModules=Y*<br><br>  This package contains 3 sub-packages:<br>
+**[biolockj.module.implicit](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/package-summary.html)** modules are added to BioLockJ pipelines automatically if needed.<br>Implicit modules are ignored if included in the Config file unless *project.allowImplicitModules=Y*<br><br>  This package contains 4 sub-packages:
+
 1. [[module.implicit.parser]] contains [ParserModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/ParserModule.html) interface & [ParserModuleImpl](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/ParserModuleImpl.html) superclass.
 1. [[module.implicit.parser.r16s]] contains 16S parser modules.
 1. [[module.implicit.parser.wgs]] contains WGS parser modules.
+1. [[module.implicit.qiime]] contains QIIME Script wrappers.
 
 | Module | Config | Description | 
 | :--- | :--- | :--- | 
