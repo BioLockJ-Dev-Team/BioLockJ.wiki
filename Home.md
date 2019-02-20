@@ -7,7 +7,7 @@
 * [BioModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/BioModule.html) interface provides a flexible mechanism for adding new functionality
 
 ### Setting up Your Pipeline
-[[Example-Pipeline.md]]
+[[Example Pipeline]]
 
 ### BioModule Packages
 | Package | Description | 
