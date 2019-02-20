@@ -25,10 +25,10 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *cluster.host* | Cluster host address |
 | *cluster.jobHeader* | Job script header to define # of nodes, # of cores, RAM, walltime, etc. |
 | *cluster.modules* | List of modules to load before execution.  Adds “module load” command to bash scripts |
-| *cluster.runJavaAsScriptModule* | Options: Y/N.  If Y, each [JavaModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/JavaModule.html) will instantiate a clone of the application in direct mode on a job node via a single worker script to avoid overworking the head node where BioLockJ is deployed |
+| *cluster.runJavaAsScript* | Options: Y/N.  If Y, each [JavaModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/JavaModule.html) will instantiate a clone of the application in direct mode on a job node via a single worker script to avoid overworking the head node where BioLockJ is deployed |
 | *cluster.validateParams* | Options: Y/N.  If Y, validate *cluster.jobHeader* "ppn:" or "procs:" value matches *script.numThreads* |
 |  |  |
-| *demultimplexer.barcodeUseReverseCompliment* | Options: Y/N. Use reverse compliment of *metadata.barcodeColumn* if *demultimplexer.strategy* = barcode_in_header or barcode_in_seq. |
+| *demultimplexer.barcodeRevComp* | Options: Y/N. Use reverse compliment of *metadata.barcodeColumn* if *demultimplexer.strategy* = barcode_in_header or barcode_in_seq. |
 | *demultimplexer.strategy* | Options: barcode_in_header, barcode_in_seq, id_in_header, do_not_demux.<br> Set the [Demultiplexer](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/Demultiplexer.html) strategy.  If using barcodes, they must be provided in the *metadata.filePath* with in column name defined by *metadata.barcodeColumn*. |
 |  |  |
 | *exe.awk* | Define executable awk command, if default "awk" is not included in your $PATH |
@@ -75,9 +75,9 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *metadata.useEveryRow* | Options: Y/N.  Requires every metadata row to have a corresponding sequence file |
 | | |
 | *project.copyInput* | Options: Y/N.  If Y, copy *input.dirPaths* into a new directory under the project root directory |
-| *project.defaultModuleDemultiplexer* | Assign module to demultiplex datasets.  Default = [Demultiplexer](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/Demultiplexer.html) |
-| *project.defaultModuleFastaConverter* | Assign module to convert fastq sequence files into fasta format when required.  Default = [AwkFastaConverter](https://msioda.github.io/BioLockJ/docs/biolockj/module/seq/AwkFastaConverter.html) |
-| *project.defaultModuleSeqMerger* | Assign module to merge paired reads when required.  Default = [PearMergeReads](https://msioda.github.io/BioLockJ/docs/biolockj/module/seq/PearMergeReads.html) |
+| *project.defaultDemultiplexer* | Assign module to demultiplex datasets.  Default = [Demultiplexer](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/Demultiplexer.html) |
+| *project.defaultFastaConverter* | Assign module to convert fastq sequence files into fasta format when required.  Default = [AwkFastaConverter](https://msioda.github.io/BioLockJ/docs/biolockj/module/seq/AwkFastaConverter.html) |
+| *project.defaultSeqMerger* | Assign module to merge paired reads when required.  Default = [PearMergeReads](https://msioda.github.io/BioLockJ/docs/biolockj/module/seq/PearMergeReads.html) |
 | *project.defaultProps* | Path to a default BioLockJ configuration file containing default property values that are overridden if defined in the primary configuration file  |
 | *project.deleteTempFiles* | Options: Y/N.  If Y, delete module temp dirs after execution |
 | *project.downloadDir* | The pipeline summary includes an scp command for the user to download the pipeline analysis if executed on a cluster server.  This property defines the target directory on the users workstation to which the analysis will be downloaded. |
@@ -111,7 +111,7 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *r_CalculateStats.pAdjustMethod* | Sets the p.adjust "method" parameter |
 |  |  |
 | *r_PlotEffectSize.parametricPval* | Options: Y/N. If Y, the parametric p-value is used when determining which taxa to include in the plot and which should get a (*).  If N (default), the non-parametric p-value is used. |
-| *r_PlotEffectSize.disablePvalAdjustment* | Options: Y/N. If Y, the non-adjusted p-value is used when determining which taxa to include in the plot and which should get a (*).  If N (default), the adjusted p-value is used. |
+| *r_PlotEffectSize.disablePvalAdj* | Options: Y/N. If Y, the non-adjusted p-value is used when determining which taxa to include in the plot and which should get a (*).  If N (default), the adjusted p-value is used. |
 | *r_PlotEffectSize.excludePvalAbove* | Options: [0,1], Taxa with a p-value above this value are excluded from the plot. |
 | *r_PlotEffectSize.taxa* | Override other criteria for selecting which taxa to include in the plot by specifying wich taxa should be included |
 | *r_PlotEffectSize.maxNumTaxa* | Each plot is given one page. This is the maximum number of bars to include in each one-page plot. |
@@ -122,7 +122,7 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *rarefyOtuCounts.iterations* | Positive integer. The number of iterations to randomly select the *rarefyOtuCounts.quantile* of OTUs |
 | *rarefyOtuCounts.lowAbundantCutoff* | Minimum percentage of samples that must contain an OTU. |
 | *rarefyOtuCounts.quantile* | Quantile for rarefication. The number of OTUs/sample are ordered, all samples with more OTUs than the quantile sample are subselected without replacement until they have the same number of OTUs as the quantile sample |
-| *rarefyOtuCounts.removeSamplesBelowQuantile* | Options: Y/N. If Y, all samples below the *rarefyOtuCounts.quantile* quantile sample are removed |
+| *rarefyOtuCounts.rmLowSamples* | Options: Y/N. If Y, all samples below the *rarefyOtuCounts.quantile* quantile sample are removed |
 |  |  |
 | *rarefySeqs.max* | Randomly select maximum number of sequences per sample |
 | *rarefySeqs.min* | Discard samples without minimum number of sequences  |
