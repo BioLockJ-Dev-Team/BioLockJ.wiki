@@ -61,7 +61,6 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *exe.pearParams* | Optional pear parameters |
 | *exe.python* | Define executable python command, if default "python" is not included in your $PATH |
 | *exe.Rscript* | Define executable Rscript command, if default "Rscript" is not included in your $PATH |
-| *exe.samtools* | Define executable samtools command, if default "samtools" is not included in your $PATH |
 | *exe.vsearch* | Define executable vsearch command, if default "vsearch" is not included in your $PATH |
 | *exe.vsearchParams* | Optional vsearch parameters |
 | | |
