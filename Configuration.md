@@ -41,8 +41,15 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *exe.awk* | Define executable awk command, if default "awk" is not included in your $PATH |
 | *exe.bowtie2* | Define executable bowtie2 command, if default "bowtie2" is not included in your $PATH | |
 | *exe.bowtie2Params* | Optional bowtie2 parameters used by [SlimmClassifier](https://msioda.github.io/BioLockJ/docs/biolockj/module/classifier/wgs/SlimmClassifier.html)  |
+| *exe.docker* | Define executable docker command, if default "docker" is not included in your $PATH |
 | *exe.gzip* | Define executable gzip command, if default "gzip" is not included in your $PATH |
+| *exe.humann2* | Define executable humann2 command, if default "humann2" is not included in your $PATH |
+| *exe.humann2Params* | Optional humann2 parameters |
+| *exe.humann2JoinTableParams* | Optional parameters |
+| *exe.humann2RenormTableParams* | Optional parameters |
 | *exe.java* | Define executable java command, if default "java" is not included in your $PATH |
+| *exe.javaParams* | Optional parameters |
+| *exe.kneaddata* | Define executable kneaddata command, if default "kneaddata" is not included in your $PATH |
 | *exe.kneaddataParams* | Optional kneaddata parameters |
 | *exe.kraken* | Define executable kraken command, if default "kraken" is not included in your $PATH |
 | *exe.krakenParams* | Optional kraken parameters |
