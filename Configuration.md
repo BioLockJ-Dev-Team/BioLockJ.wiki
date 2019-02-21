@@ -129,10 +129,6 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *r.saveRData* | Options: Y/N.  If Y, all R script generating BioModules will save R Session data to the module output directory to a file using the extension ".RData" |
 | *r.timeout* | Sets # minutes before R Script will time out and fail |
 | | |
-| *r_PlotMds.numAxis* | Sets # MDS axis to plot |
-| *r_PlotMds.distance* | distance metric for calculating MDS (default: bray) |
-| *r_PlotMds.reportFields* | Override field used to explicitly list metadata columns to build MDS plots.  If left undefined, all columns are reported |
-|  |  |
 | *r_CalculateStats.pAdjustScope* | Options: GLOBAL, LOCAL, TAXA, ATTRIBUTE.  Used to set the p.adjust "n" parameter for how many simultaneous p-value calculations |
 | *r_CalculateStats.pAdjustMethod* | Sets the p.adjust "method" parameter |
 |  |  |
@@ -144,6 +140,10 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *r_PlotEffectSize.disableCohensD* | Options: Y/N. If N (default), produce plots for binary attributes showing effect size calculated as Cohen's d. If Y, skip this plot type. |
 | *r_PlotEffectSize.disableRSquared* | Options: Y/N. If N (default), produce plots showing effect size calculated as the r-squared value. If Y, skip this plot type. |
 | *r_PlotEffectSize.disableFoldChange* | Options: Y/N. If N (default), produce plots for binary attributes showing the fold change. If Y, skip this plot type. |
+|  |  |
+| *r_PlotMds.numAxis* | Sets # MDS axis to plot |
+| *r_PlotMds.distance* | distance metric for calculating MDS (default: bray) |
+| *r_PlotMds.reportFields* | Override field used to explicitly list metadata columns to build MDS plots.  If left undefined, all columns are reported |
 |  |  |
 | *rarefyOtuCounts.iterations* | Positive integer. The number of iterations to randomly select the *rarefyOtuCounts.quantile* of OTUs |
 | *rarefyOtuCounts.lowAbundantCutoff* | Minimum percentage of samples that must contain an OTU. |
