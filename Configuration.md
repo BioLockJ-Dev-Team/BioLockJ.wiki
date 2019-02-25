@@ -39,8 +39,6 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *docker.saveContainerOnExit* | Y/N. If Y,  property removed the default --rm flag on docker run command |
 |  |  |
 | *exe.awk* | Define executable awk command, if default "awk" is not included in your $PATH |
-| *exe.bowtie2* | Define executable bowtie2 command, if default "bowtie2" is not included in your $PATH | |
-| *exe.bowtie2Params* | Optional bowtie2 parameters used by [SlimmClassifier](https://msioda.github.io/BioLockJ/docs/biolockj/module/classifier/wgs/SlimmClassifier.html)  |
 | *exe.docker* | Define executable docker command, if default "docker" is not included in your $PATH |
 | *exe.gzip* | Define executable gzip command, if default "gzip" is not included in your $PATH |
 | *exe.humann2* | Define executable humann2 command, if default "humann2" is not included in your $PATH |
