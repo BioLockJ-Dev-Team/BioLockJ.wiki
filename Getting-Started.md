@@ -22,7 +22,7 @@
 
 ---
 ### 4. Check Pipeline Status 
-* Check pipeline progress by tailing the pipeline Java log file with [goblj](https://github.com/msioda/BioLockJ/blob/master/script/blj_go?raw=true) and [blj_log](https://github.com/msioda/BioLockJ/blob/master/script/blj_log?raw=true):
+* Check pipeline progress by tailing the pipeline Java log file with [blj_go](https://github.com/msioda/BioLockJ/blob/master/script/blj_go?raw=true) and [blj_log](https://github.com/msioda/BioLockJ/blob/master/script/blj_log?raw=true):
 
        > blj_go   # Go to your newest pipeline
        > blj_log  # Tail pipeline log file 
