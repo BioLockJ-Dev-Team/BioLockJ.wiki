@@ -21,6 +21,7 @@
 [[module.implicit.qiime]]<br>
 
 [[module.report]]<br>
+[[module.report.humann2]]<br>
 [[module.report.otu]]<br>
 [[module.report.r]]<br>
 [[module.report.taxa]]<br>
