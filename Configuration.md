@@ -32,7 +32,6 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *demultiplexer.barcodeCutoff* | desc |
 | *demultimplexer.barcodeRevComp* | Options: Y/N. Use reverse compliment of *metadata.barcodeColumn* if *demultimplexer.strategy* = barcode_in_header or barcode_in_seq. |
 | *demultimplexer.strategy* | Options: barcode_in_header, barcode_in_seq, id_in_header, do_not_demux.<br> Set the [Demultiplexer](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/Demultiplexer.html) strategy.  If using barcodes, they must be provided in the *metadata.filePath* with in column name defined by *metadata.barcodeColumn*. |
-| *demultiplexer.mapping* | String property; path to the mapping file to match sequence headers to barcodes. |
 |  |  |
 | *docker.imgVersion* | By default, docker will always use 'latest', but advanced users may specify a different tag. |
 | *docker.user* | Docker Hub user name with the BioLockJ containers. By default the "biolockj" user is used to pull the standard modules, but advanced users can deploy their own versions of these modules and add new modules in their own Docker Hub account. |
