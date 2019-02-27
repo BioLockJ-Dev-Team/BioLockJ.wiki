@@ -9,8 +9,14 @@
 [[Building Modules]]<br>
 [API](https://msioda.github.io/BioLockJ/docs)<br>
 [[FAQ]]<br>
-### BioModule Packages<br>
-[[module.classifier]]<br>
+
+### BioModule Packages
+
+[Classifier Package](../wiki/module.classifier)<br>
+
+
+
+
 [[module.classifier.r16s]]<br>
 [[module.classifier.wgs]]<br>
 
@@ -26,7 +32,6 @@
 [[module.report.r]]<br>
 [[module.report.taxa]]<br>
 
-[[module.seq]]<br>
 
 **[Seq Package](../wiki/module.seq)**<br>
 [AwkFastaConverter](../wiki/module.seq#AwkFastaConverter)<br>
