@@ -19,6 +19,8 @@ Configuration files contain all system properties, program inputs, cutoff values
 Properties are defined as name-value pairs (list-values are comma separated) with leading and trailing whitespace is removed) so "propName=x,y" is equivalent to "propName = x, y".
 
 ## Summary of Properties
+
+#### cluster
 | Property| Description |
 | :--- | :--- |
 | *cluster.batchCommand* | The command to submit jobs on the cluster |
@@ -28,15 +30,24 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *cluster.prologue* | Command(s) to run at the start of every script after loading cluster modules (if any) |
 | *cluster.runJavaAsScript* | Options: Y/N.  If Y, each [JavaModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/JavaModule.html) will instantiate a clone of the application in direct mode on a job node via a single worker script to avoid overworking the head node where BioLockJ is deployed |
 | *cluster.validateParams* | Options: Y/N.  If Y, validate *cluster.jobHeader* "ppn:" or "procs:" value matches *script.numThreads* |
-|  |  |
+
+#### demultiplexer
+| Property| Description |
+| :--- | :--- |
 | *demultiplexer.barcodeCutoff* | desc |
 | *demultimplexer.barcodeRevComp* | Options: Y/N. Use reverse compliment of *metadata.barcodeColumn* if *demultimplexer.strategy* = barcode_in_header or barcode_in_seq. |
 | *demultimplexer.strategy* | Options: barcode_in_header, barcode_in_seq, id_in_header, do_not_demux.<br> Set the [Demultiplexer](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/Demultiplexer.html) strategy.  If using barcodes, they must be provided in the *metadata.filePath* with in column name defined by *metadata.barcodeColumn*. |
-|  |  |
+
+#### docker
+| Property| Description |
+| :--- | :--- |
 | *docker.imgVersion* | By default, docker will always use 'latest', but advanced users may specify a different tag. |
 | *docker.user* | Docker Hub user name with the BioLockJ containers. By default the "biolockj" user is used to pull the standard modules, but advanced users can deploy their own versions of these modules and add new modules in their own Docker Hub account. |
 | *docker.saveContainerOnExit* | Y/N. If Y,  property removed the default --rm flag on docker run command |
-|  |  |
+
+#### exe
+| Property| Description |
+| :--- | :--- |
 | *exe.awk* | Define executable awk command, if default "awk" is not included in your $PATH |
 | *exe.docker* | Define executable docker command, if default "docker" is not included in your $PATH |
 | *exe.gzip* | Define executable gzip command, if default "gzip" is not included in your $PATH |
@@ -60,13 +71,19 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *exe.Rscript* | Define executable Rscript command, if default "Rscript" is not included in your $PATH |
 | *exe.vsearch* | Define executable vsearch command, if default "vsearch" is not included in your $PATH |
 | *exe.vsearchParams* | Optional vsearch parameters |
-| | |
+
+#### humann2
+| Property| Description |
+| :--- | :--- |
 | *humann2.disableGeneFamilies* | Options: Y/N.  If Y, disable HumanN2 Gene Family report |
 | *humann2.disablePathAbundance* | Options: Y/N.  If Y, disable HumanN2 Pathway Abundance report |
 | *humann2.disablePathCoverage* | Options: Y/N.  If Y, disable HumanN2 Pathway Coverage report |
 | *humann2.nuclDB* | Directory property may contain multiple nucleotide database files |
 | *humann2.protDB* | Directory property may contain protein nucleotide database files |
-| | |
+
+#### input
+| Property| Description |
+| :--- | :--- |
 | *input.dirPaths* | List of directories containing pipeline input files |
 | *input.ignoreFiles* | List of files to ignore if found in * input.dirPaths* |
 | *input.requireCompletePairs* | Options: Y/N.  Stop pipeline if any unpaired FW or RV read sequence file is found |
@@ -74,10 +91,20 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *input.suffixRv* | File name suffix to indicate a reverse read |
 | *input.trimPrefix* | For files named by Sample ID, provide the prefix preceding the ID to trim when extracting Sample ID.  For multiplexed sequences, provide any characters in the sequence header preceding the ID. For fastq, this value could be “@” if the sample ID was added to the header immediately after the "@" symbol. |
 | *input.trimSuffix* | For files named by Sample ID, provide the suffix after the ID, often this is just the file extension.  Do not include read direction indicators listed in *input.suffixFw/input.suffixRv*. For multiplexed sequences, provide 1st character in the sequence header found after every embedded Sample ID.  If undefined, “_” is used as the default end-of-sample-ID delimiter. |
-| | |
+
+#### kraken
+| Property| Description |
+| :--- | :--- |
 | *kraken.db* | Path to [KRAKEN](http://ccb.jhu.edu/software/kraken/) database |
+
+#### kraken2
+| Property| Description |
+| :--- | :--- |
 | *kraken2.db* | Path to 2 [KRAKEN](http://ccb.jhu.edu/software/kraken/MANUAL.html) database |
-| | |
+
+#### mail
+| Property| Description |
+| :--- | :--- |
 | *mail.encryptedPassword* | Encrypted password from email.from account.  If BioLockJ is passed a 2nd parameter (in addition to the config file), the 2nd parameter should be the clear-text password.  The password will be encrypted and stored in the prop file for future use.  **WARNING: Base64 encryption is only a trivial roadblock for malicious users.  This functionality is intended merely to keep clear-text passwords out of the configuration files and should only be used with a disposable *email.from* account.** |
 | *mail.from* | Notification emails sent from this account, provided *email.encryptedPassword* is valid |
 | *mail.smtp.auth* | Options: Y/N. Set the SMTP authorization property |
@@ -85,7 +112,10 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *mail.smtp.port* | Email SMTP Host |
 | *mail.smtp.starttls.enable* | Options: Y/N. Set the SMTP start TLS property |
 | *mail.to* | Comma-separated email recipients list |
-| | |
+
+#### metadata
+| Property| Description |
+| :--- | :--- |
 | *metadata.barcodeColumn* | Metadata column name containing the barcode used for demultiplexing |
 | *metadata.columnDelim* | Define column delimiter for *metadata.filePath* file, default = *tab* |
 | *metadata.commentChar* | Define how comments are indicated in *metadata.filePath* file, default = "" |
@@ -94,9 +124,15 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *metadata.nullValue* | Define how null values are represented in metadata |
 | *metadata.required* | Options: Y/N.  Require every sequence file has a corresponding row in metadata file |
 | *metadata.useEveryRow* | Options: Y/N.  Requires every metadata row to have a corresponding sequence file |
-| | |
+
+#### multiplexer
+| Property| Description |
+| :--- | :--- |
 | *multiplexer.gzip* | Options: Y/N.  If Y, gzip the multiplexed output |
-| | |
+
+#### project
+| Property| Description |
+| :--- | :--- |
 | *project.copyInput* | Options: Y/N.  If Y, copy *input.dirPaths* into a new directory under the project root directory |
 | *project.defaultDemultiplexer* | Assign module to demultiplex datasets.  Default = [Demultiplexer](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/Demultiplexer.html) |
 | *project.defaultFastaConverter* | Assign module to convert fastq sequence files into fasta format when required.  Default = [AwkFastaConverter](https://msioda.github.io/BioLockJ/docs/biolockj/module/seq/AwkFastaConverter.html) |
@@ -111,11 +147,17 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *project.logLevel* | Options: DEBUG, INFO, WARN, ERROR.  Determines Java log level sensitivity |
 | *project.permissions* | Set chmod -R command security bits on pipeline root directory (Ex. 770) |
 | *project.userProfile* | Bash users typically use ~/.bash_profile (the standard default). |
-|  |  |
+
+#### qiime
+| Property| Description |
+| :--- | :--- |
 | *qiime.alphaMetrics* | Options listed online: [scikit-bio.org](scikit-bio.org/docs/latest/generated/skbio.diversity.alpha.html) |
 | *qiime.params* | Optional parameters passed to qiime scripts |
 | *qiime.removeChimeras* | Options: Y/N.  If Y, remove chimeras after open or de novo OTU picking using  *exe.vsearch* |
-|  |  |
+
+#### r
+| Property| Description |
+| :--- | :--- |
 | *r.colorBase* | This is the base color used for labels & headings in the PDF report |
 | *r.colorHighlight* | This color is used to highlight significant OTU plot titles |
 | *r.colorPalette* | palette argument passed to [get_palette {ggpubr}](https://www.rdocumentation.org/packages/ggpubr/versions/0.2/topics/get_palette) to select colors for some output visualiztions |
@@ -131,10 +173,16 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *r.reportFields* | Override field used to explicitly list metadata columns to report in the R scripts.  If left undefined, all columns are reported |
 | *r.saveRData* | Options: Y/N.  If Y, all R script generating BioModules will save R Session data to the module output directory to a file using the extension ".RData" |
 | *r.timeout* | Sets # minutes before R Script will time out and fail |
-| | |
+
+#### r_CalculateStats
+| Property| Description |
+| :--- | :--- |
 | *r_CalculateStats.pAdjustScope* | Options: GLOBAL, LOCAL, TAXA, ATTRIBUTE.  Used to set the p.adjust "n" parameter for how many simultaneous p-value calculations |
 | *r_CalculateStats.pAdjustMethod* | Sets the p.adjust "method" parameter |
-|  |  |
+
+#### r_PlotEffectSize
+| Property| Description |
+| :--- | :--- |
 | *r_PlotEffectSize.parametricPval* | Options: Y/N. If Y, the parametric p-value is used when determining which taxa to include in the plot and which should get a (*).  If N (default), the non-parametric p-value is used. |
 | *r_PlotEffectSize.disablePvalAdj* | Options: Y/N. If Y, the non-adjusted p-value is used when determining which taxa to include in the plot and which should get a (*).  If N (default), the adjusted p-value is used. |
 | *r_PlotEffectSize.excludePvalAbove* | Options: [0,1], Taxa with a p-value above this value are excluded from the plot. |
@@ -143,22 +191,37 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *r_PlotEffectSize.disableCohensD* | Options: Y/N. If N (default), produce plots for binary attributes showing effect size calculated as Cohen's d. If Y, skip this plot type. |
 | *r_PlotEffectSize.disableRSquared* | Options: Y/N. If N (default), produce plots showing effect size calculated as the r-squared value. If Y, skip this plot type. |
 | *r_PlotEffectSize.disableFoldChange* | Options: Y/N. If N (default), produce plots for binary attributes showing the fold change. If Y, skip this plot type. |
-|  |  |
+
+#### r_PlotMds
+| Property| Description |
+| :--- | :--- |
 | *r_PlotMds.numAxis* | Sets # MDS axis to plot |
 | *r_PlotMds.distance* | distance metric for calculating MDS (default: bray) |
 | *r_PlotMds.reportFields* | Override field used to explicitly list metadata columns to build MDS plots.  If left undefined, all columns are reported |
-|  |  |
+
+#### rarefyOtuCounts
+| Property| Description |
+| :--- | :--- |
 | *rarefyOtuCounts.iterations* | Positive integer. The number of iterations to randomly select the *rarefyOtuCounts.quantile* of OTUs |
 | *rarefyOtuCounts.lowAbundantCutoff* | Minimum percentage of samples that must contain an OTU. |
 | *rarefyOtuCounts.quantile* | Quantile for rarefication. The number of OTUs/sample are ordered, all samples with more OTUs than the quantile sample are subselected without replacement until they have the same number of OTUs as the quantile sample |
 | *rarefyOtuCounts.rmLowSamples* | Options: Y/N. If Y, all samples below the *rarefyOtuCounts.quantile* quantile sample are removed |
-|  |  |
+
+#### rarefySeqs
+| Property| Description |
+| :--- | :--- |
 | *rarefySeqs.max* | Randomly select maximum number of sequences per sample |
 | *rarefySeqs.min* | Discard samples without minimum number of sequences  |
-|  |  |
+
+#### rdp
+| Property| Description |
+| :--- | :--- |
 | *rdp.minThresholdScore* | Required RDP minimum threshold score for valid OTUs |
 | *rdp.jar* | File property for RDP java executable JAR |
-|  |  |
+
+#### report
+| Property| Description |
+| :--- | :--- |
 | *report.logBase* | Options: 10/e.  If e, use natural log (base e), otherwise use log base 10 |
 | *report.minCount* | Integer, minimum table count allowed. If a count less that this value is found, it is set to 0. |
 | *report.numHits* | Options: Y/N.  If Y, and add Num_Hits to metadata |
@@ -166,17 +229,26 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *report.scarceCountCutoff* | Minimum percentage of samples that must contain a count value for it to be kept. |
 | *report.scarceSampleCutoff* | Minimum percentage of data columns that must be non-zero to keep the sample. |
 | *report.taxonomyLevels* | Options: domain, phylum, class, order, family, genus, species.  Generate reports for listed taxonomy levels |
-|  |  |
+
+#### script
+| Property| Description |
+| :--- | :--- |
 | *script.batchSize* | Number of sequence files to process per worker script |
 | *script.defaultHeader* | Used to set shebang line to define scripts as bash executables, such as "#!/bin/bash" |
 | *script.numThreads* | Integer value passed to any module that takes a number of threads parameter |
 | *script.permissions* | Set chmod command security bits on generated scripts (Ex. 770) |
 | *script.timeout* | Integer, time (minutes) before worker scripts times out. |
-|  |  |
+
+#### seqFileValidator
+| Property| Description |
+| :--- | :--- |
 | *seqFileValidator.requireEqualNumPairs* | Options: Y/N. default Y. | 
 | *seqFileValidator.seqMaxLen* | maximum number of bases per read | 
 | *seqFileValidator.seqMinLen* | minimum number of bases per read | 
-|  |  |
+
+#### trimPrimers
+| Property| Description |
+| :--- | :--- |
 | *trimPrimers.filePath* | Path to file containing one primer sequence per line. | 
 | *trimPrimers.requirePrimer* | Options: Y/N. If Y, [TrimPrimers](https://msioda.github.io/BioLockJ/docs/biolockj/module/seq/TrimPrimers.html) will discard reads that do not include a primer sequence. |
-|  |  |
+
