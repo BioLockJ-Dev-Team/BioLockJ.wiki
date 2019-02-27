@@ -1,8 +1,51 @@
-**[biolockj.module.report.taxa](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/package-summary.html)** modules process [ParserModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/ParserModule.html) output, merges the OTU tables with the metadata, and can generate various reports and notifications.
+Modules in the **[biolockj.module.report.taxa](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/package-summary.html)** package process [ParserModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/ParserModule.html) output to produce or process taxa tables.
 
-| Module | Config | Description | 
-| :--- | :--- | :--- | 
-| [AddMetadataToOtuTables](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/AddMetadataToOtuTables.html) | *metadata.columnDelim*<br> *metadata.commentChar*<br> *metadata.filePath*<br> *metadata.nullValue*<br> *report.taxonomyLevels* | Map metadata onto OTU tables using sample ID. | 
-| [BuildTaxaTables](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/taxa/BuildTaxaTables.html) | N/A | TODO. | 
-| [LogTransformTaxaTables](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/taxa/LogTransformTaxaTables.html) | *report.logBase* | Log-transform the raw OTU counts on Log10 or Log-e scales. | 
-| [NormalizeTaxaTables](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/Normalizer.html) | *report.logBase*<br> *report.taxonomyLevels* | Normalize OTU tables. | 
+---
+
+#### AddMetadataToOtuTables
+`#BioModule biolockj.module.report.taxa.AddMetadataToOtuTables`
+
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/taxa/AddMetadataToOtuTables.html "view javadoc")  Map metadata onto taxa tables using sample ID.
+
+[**Options:**](../wiki/Configuration#metadata "view option descriptions")
+
+   - *metadata.columnDelim* 
+   - *metadata.commentChar*
+   - *metadata.filePath*
+   - *metadata.nullValue*
+   - *[report](../wiki/Configuration#report "view option descriptions").taxonomyLevels*
+
+---
+
+#### BuildTaxaTables
+`#BioModule biolockj.module.report.taxa.BuildTaxaTables`
+
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/taxa/BuildTaxaTables.html "view javadoc")  Process [ParserModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/ParserModule.html) output to produce taxa tables.
+
+[**Options:**](../wiki/Configuration#report "view option descriptions") 
+
+  - *report.taxonomyLevels*
+
+---
+
+#### LogTransformTaxaTables
+`#BioModule biolockj.module.report.taxa.LogTransformTaxaTables`
+
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/taxa/LogTransformTaxaTables.html "view javadoc")  Log-transform the raw taxa counts on Log10 or Log-e scales.
+
+[**Options:**](../wiki/Configuration#report "view option descriptions")
+
+   - *report.logBase* 
+
+---
+
+#### NormalizeTaxaTables
+`#BioModule biolockj.module.report.taxa.NormalizeTaxaTables`
+
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/taxa/NormalizeTaxaTables.html "view javadoc")  Normalize taxa tables
+
+[**Options:**](../wiki/Configuration#report "view option descriptions")
+
+   - *report.logBase* 
+
+---
