@@ -1,4 +1,4 @@
-## User Guide<br>
+### User Guide<br>
 [[Getting Started]]<br>
 [[Dependencies]]<br>
 [[Installation]]<br>
@@ -10,11 +10,9 @@
 [API](https://msioda.github.io/BioLockJ/docs)<br>
 [[FAQ]]<br>
 
-## BioModules
-
 ### Available BioModules
 
-#### **[Sequence Processing Modules](../wiki/module.seq)**<br>
+**[Sequence Processing Modules](../wiki/module.seq)**<br>
 [AwkFastaConverter](../wiki/module.seq#AwkFastaConverter)<br>
 [Gunzipper](../wiki/module.seq#Gunzipper)<br>
 [KneadDataSanitizer](../wiki/module.seq#KneadDataSanitizer)<br>
@@ -24,7 +22,7 @@
 [SeqFileValidator](../wiki/module.seq#SeqFileValidator)<br>
 [TrimPrimers](../wiki/module.seq#TrimPrimers)<br>
 
-#### **[Classifier Modules](../wiki/module.classifier)**<br>
+**[Classifier Modules](../wiki/module.classifier)**<br>
 **[*for whole genome sequences*](../wiki/module.classifier.wgs)**<br>
 [Humann2Classifier](../wiki/module.classifier.wgs#Humann2Classifier)<br>
 [KrakenClassifier](../wiki/module.classifier.wgs#KrakenClassifier)<br>
@@ -36,7 +34,7 @@
 [QiimeOpenRefClassifier](../wiki/module.classifier.r16s#QiimeOpenRefClassifier)<br>
 [RdpClassifier](../wiki/module.classifier.r16s#RdpClassifier)<br>
 
-#### **[Report Modules](../wiki/module.report)**<br>
+**[Report Modules](../wiki/module.report)**<br>
 **[*general*](module.report)**<br>
 [Email](../wiki/module.report#Email)<br>
 [JsonReport](module.report#JsonReport)<br>
@@ -52,13 +50,9 @@
 **[*for statistics and visualization*](module.report.r)**<br>
 [[module.report.r]]<br>
 
-### Implicit BioModules
-(added automatically as needed)<br>
+
 [[module.implicit]]<br>
 [[module.implicit.parser]]<br>
 [[module.implicit.parser.r16s]]<br>
 [[module.implicit.parser.wgs]]<br>
 [[module.implicit.qiime]]<br>
-
-### Custom BioModules
-[[Building Modules]]<br>
