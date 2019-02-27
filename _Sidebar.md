@@ -27,3 +27,13 @@
 [[module.report.taxa]]<br>
 
 [[module.seq]]<br>
+
+**[Seq Package](../wiki/module.seq)**<br>
+[AwkFastaConverter](../wiki/module.seq#AwkFastaConverter)<br>
+[Gunzipper](../wiki/module.seq#Gunzipper)<br>
+[KneadDataSanitizer](../wiki/module.seq#KneadDataSanitizer)<br>
+[Multiplexer](../wiki/module.seq#Multiplexer)<br>
+[PearMergeReads](../wiki/module.seq#PearMergeReads)<br>
+[RarefySeqs](../wiki/module.seq#RarefySeqs)<br>
+[SeqFileValidator](../wiki/module.seq#SeqFileValidator)<br>
+[TrimPrimers](../wiki/module.seq#TrimPrimers)<br>
