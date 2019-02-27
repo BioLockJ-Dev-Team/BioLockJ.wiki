@@ -31,7 +31,7 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *cluster.runJavaAsScript* | Options: Y/N.  If Y, each [JavaModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/JavaModule.html) will instantiate a clone of the application in direct mode on a job node via a single worker script to avoid overworking the head node where BioLockJ is deployed |
 | *cluster.validateParams* | Options: Y/N.  If Y, validate *cluster.jobHeader* "ppn:" or "procs:" value matches *script.numThreads* |
 
-#### demultiplexer
+#### [demultiplexer](../wiki/module.implicit#Demultiplexer)
 | Property| Description |
 | :--- | :--- |
 | *demultiplexer.barcodeCutoff* | desc |
@@ -72,7 +72,7 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *exe.vsearch* | Define executable vsearch command, if default "vsearch" is not included in your $PATH |
 | *exe.vsearchParams* | Optional vsearch parameters |
 
-#### humann2
+#### [humann2](../wiki/module.classifier.wgs#humann2classifier)
 | Property| Description |
 | :--- | :--- |
 | *humann2.disableGeneFamilies* | Options: Y/N.  If Y, disable HumanN2 Gene Family report |
@@ -92,17 +92,17 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *input.trimPrefix* | For files named by Sample ID, provide the prefix preceding the ID to trim when extracting Sample ID.  For multiplexed sequences, provide any characters in the sequence header preceding the ID. For fastq, this value could be “@” if the sample ID was added to the header immediately after the "@" symbol. |
 | *input.trimSuffix* | For files named by Sample ID, provide the suffix after the ID, often this is just the file extension.  Do not include read direction indicators listed in *input.suffixFw/input.suffixRv*. For multiplexed sequences, provide 1st character in the sequence header found after every embedded Sample ID.  If undefined, “_” is used as the default end-of-sample-ID delimiter. |
 
-#### kraken
+#### [kraken](../wiki/module.classifier.wgs#KrakenClassifier)
 | Property| Description |
 | :--- | :--- |
 | *kraken.db* | Path to [KRAKEN](http://ccb.jhu.edu/software/kraken/) database |
 
-#### kraken2
+#### [kraken2](../wiki/module.classifier.wgs#Kraken2Classifier)
 | Property| Description |
 | :--- | :--- |
 | *kraken2.db* | Path to 2 [KRAKEN](http://ccb.jhu.edu/software/kraken/MANUAL.html) database |
 
-#### mail
+#### [mail](../wiki/module.report#Email)
 | Property| Description |
 | :--- | :--- |
 | *mail.encryptedPassword* | Encrypted password from email.from account.  If BioLockJ is passed a 2nd parameter (in addition to the config file), the 2nd parameter should be the clear-text password.  The password will be encrypted and stored in the prop file for future use.  **WARNING: Base64 encryption is only a trivial roadblock for malicious users.  This functionality is intended merely to keep clear-text passwords out of the configuration files and should only be used with a disposable *email.from* account.** |
@@ -125,7 +125,7 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *metadata.required* | Options: Y/N.  Require every sequence file has a corresponding row in metadata file |
 | *metadata.useEveryRow* | Options: Y/N.  Requires every metadata row to have a corresponding sequence file |
 
-#### multiplexer
+#### [multiplexer](../wiki/module.seq#multiplexer)
 | Property| Description |
 | :--- | :--- |
 | *multiplexer.gzip* | Options: Y/N.  If Y, gzip the multiplexed output |
@@ -148,14 +148,14 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *project.permissions* | Set chmod -R command security bits on pipeline root directory (Ex. 770) |
 | *project.userProfile* | Bash users typically use ~/.bash_profile (the standard default). |
 
-#### qiime
+#### [qiime](../wiki/module.classifier.r16s)
 | Property| Description |
 | :--- | :--- |
 | *qiime.alphaMetrics* | Options listed online: [scikit-bio.org](scikit-bio.org/docs/latest/generated/skbio.diversity.alpha.html) |
 | *qiime.params* | Optional parameters passed to qiime scripts |
 | *qiime.removeChimeras* | Options: Y/N.  If Y, remove chimeras after open or de novo OTU picking using  *exe.vsearch* |
 
-#### r
+#### [r](../wiki/module.report.r)
 | Property| Description |
 | :--- | :--- |
 | *r.colorBase* | This is the base color used for labels & headings in the PDF report |
@@ -174,13 +174,13 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *r.saveRData* | Options: Y/N.  If Y, all R script generating BioModules will save R Session data to the module output directory to a file using the extension ".RData" |
 | *r.timeout* | Sets # minutes before R Script will time out and fail |
 
-#### r_CalculateStats
+#### [r_CalculateStats](../wiki/module.report.r#R_CalculateStats)
 | Property| Description |
 | :--- | :--- |
 | *r_CalculateStats.pAdjustScope* | Options: GLOBAL, LOCAL, TAXA, ATTRIBUTE.  Used to set the p.adjust "n" parameter for how many simultaneous p-value calculations |
 | *r_CalculateStats.pAdjustMethod* | Sets the p.adjust "method" parameter |
 
-#### r_PlotEffectSize
+#### [r_PlotEffectSize](../wiki/module.report.r#R_PlotEffectSize)
 | Property| Description |
 | :--- | :--- |
 | *r_PlotEffectSize.parametricPval* | Options: Y/N. If Y, the parametric p-value is used when determining which taxa to include in the plot and which should get a (*).  If N (default), the non-parametric p-value is used. |
@@ -192,14 +192,14 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *r_PlotEffectSize.disableRSquared* | Options: Y/N. If N (default), produce plots showing effect size calculated as the r-squared value. If Y, skip this plot type. |
 | *r_PlotEffectSize.disableFoldChange* | Options: Y/N. If N (default), produce plots for binary attributes showing the fold change. If Y, skip this plot type. |
 
-#### r_PlotMds
+#### [r_PlotMds](../wiki/module.report.r#R_PlotMds)
 | Property| Description |
 | :--- | :--- |
 | *r_PlotMds.numAxis* | Sets # MDS axis to plot |
 | *r_PlotMds.distance* | distance metric for calculating MDS (default: bray) |
 | *r_PlotMds.reportFields* | Override field used to explicitly list metadata columns to build MDS plots.  If left undefined, all columns are reported |
 
-#### rarefyOtuCounts
+#### [rarefyOtuCounts](../wiki/module.report.otu#RarefyOtuCounts)
 | Property| Description |
 | :--- | :--- |
 | *rarefyOtuCounts.iterations* | Positive integer. The number of iterations to randomly select the *rarefyOtuCounts.quantile* of OTUs |
@@ -207,13 +207,13 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *rarefyOtuCounts.quantile* | Quantile for rarefication. The number of OTUs/sample are ordered, all samples with more OTUs than the quantile sample are subselected without replacement until they have the same number of OTUs as the quantile sample |
 | *rarefyOtuCounts.rmLowSamples* | Options: Y/N. If Y, all samples below the *rarefyOtuCounts.quantile* quantile sample are removed |
 
-#### rarefySeqs
+#### [rarefySeqs](../wiki/module.seq#RarefySeqs)
 | Property| Description |
 | :--- | :--- |
 | *rarefySeqs.max* | Randomly select maximum number of sequences per sample |
 | *rarefySeqs.min* | Discard samples without minimum number of sequences  |
 
-#### rdp
+#### [rdp](../wiki/module.classifier.r16s#RdpClassifier)
 | Property| Description |
 | :--- | :--- |
 | *rdp.minThresholdScore* | Required RDP minimum threshold score for valid OTUs |
@@ -239,14 +239,14 @@ Properties are defined as name-value pairs (list-values are comma separated) wit
 | *script.permissions* | Set chmod command security bits on generated scripts (Ex. 770) |
 | *script.timeout* | Integer, time (minutes) before worker scripts times out. |
 
-#### seqFileValidator
+#### [seqFileValidator](../wiki/module.seq#SeqFileValidator)
 | Property| Description |
 | :--- | :--- |
 | *seqFileValidator.requireEqualNumPairs* | Options: Y/N. default Y. | 
 | *seqFileValidator.seqMaxLen* | maximum number of bases per read | 
 | *seqFileValidator.seqMinLen* | minimum number of bases per read | 
 
-#### trimPrimers
+#### [trimPrimers](../wiki/module.seq#TrimPrimers)
 | Property| Description |
 | :--- | :--- |
 | *trimPrimers.filePath* | Path to file containing one primer sequence per line. | 

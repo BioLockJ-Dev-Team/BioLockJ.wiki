@@ -24,10 +24,10 @@
 
 **[Classifier Modules](../wiki/module.classifier)**<br>
 **[*for whole genome sequences*](../wiki/module.classifier.wgs)**<br>
-[Humann2Classifier](../wiki/module.seq#Humann2Classifier)<br>
-[KrakenClassifier](../wiki/module.seq#KrakenClassifier)<br>
-[Kraken2Classifier](../wiki/module.seq#Kraken2Classifier)<br>
-[MetaphlanClassifier](../wiki/module.seq#MetaphlanClassifier)<br>
+[Humann2Classifier](../wiki/module.classifier.wgs#Humann2Classifier)<br>
+[KrakenClassifier](../wiki/module.classifier.wgs#KrakenClassifier)<br>
+[Kraken2Classifier](../wiki/module.classifier.wgs#Kraken2Classifier)<br>
+[MetaphlanClassifier](../wiki/module.classifier.wgs#MetaphlanClassifier)<br>
 **[*for 16S sequences*](../wiki/module.classifier.r16s)**<br>
 [QiimeClosedRefClassifier](../wiki/module.classifier.r16s#QiimeClosedRefClassifier)<br>
 [QiimeDeNovoClassifier](../wiki/module.classifier.r16s#QiimeDeNovoClassifier)<br>

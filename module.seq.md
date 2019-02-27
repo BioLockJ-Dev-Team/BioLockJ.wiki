@@ -82,7 +82,7 @@ Modules from the **[biolockj.module.seq](https://msioda.github.io/BioLockJ/docs/
 
 [**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/seq/SeqFileValidator.html "view javadoc") This BioModule validates fasta/fastq file formats are valid and enforces min/max read lengths.
 
-[**Options:**](../wiki/Configuration#SeqFileValidator "view option descriptions")
+[**Options:**](../wiki/Configuration#input "view option descriptions")
 
    - *input.seqMaxLen* 
    - *input.seqMinLen*  
