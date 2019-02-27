@@ -10,15 +10,19 @@
 [API](https://msioda.github.io/BioLockJ/docs)<br>
 [[FAQ]]<br>
 
-### BioModule Packages
+### Native BioModules
 
-[Classifier Package](../wiki/module.classifier)<br>
-
-
+**[Classifier Modules](../wiki/module.classifier)**<br>
+**[*for whole genome sequences*](../wiki/module.classifier.wgs)**<br>
+[Humann2Classifier](../wiki/module.seq#Humann2Classifier)<br>
+[KrakenClassifier](../wiki/module.seq#KrakenClassifier)<br>
+[Kraken2Classifier](../wiki/module.seq#Kraken2Classifier)<br>
+[MetaphlanClassifier](../wiki/module.seq#MetaphlanClassifier)<br>
+**[*for 16S sequences*](../wiki/module.classifier.r16s)**<br>
 
 
 [[module.classifier.r16s]]<br>
-[[module.classifier.wgs]]<br>
+
 
 [[module.implicit]]<br>
 [[module.implicit.parser]]<br>
@@ -33,7 +37,7 @@
 [[module.report.taxa]]<br>
 
 
-**[Seq Package](../wiki/module.seq)**<br>
+**[Sequence Processing Modules](../wiki/module.seq)**<br>
 [AwkFastaConverter](../wiki/module.seq#AwkFastaConverter)<br>
 [Gunzipper](../wiki/module.seq#Gunzipper)<br>
 [KneadDataSanitizer](../wiki/module.seq#KneadDataSanitizer)<br>
