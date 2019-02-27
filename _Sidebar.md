@@ -10,7 +10,7 @@
 [API](https://msioda.github.io/BioLockJ/docs)<br>
 [[FAQ]]<br>
 
-### Native BioModules
+### Available BioModules
 
 **[Sequence Processing Modules](../wiki/module.seq)**<br>
 [AwkFastaConverter](../wiki/module.seq#AwkFastaConverter)<br>
@@ -34,7 +34,9 @@
 [QiimeOpenRefClassifier](../wiki/module.classifier.r16s#QiimeOpenRefClassifier)<br>
 [RdpClassifier](../wiki/module.classifier.r16s#RdpClassifier)<br>
 
-[[module.report]]<br>
+**[Report Modules](../wiki/module.report)**<br>
+[Email](../wiki/module.report#Email)<br>
+[JsonReport](module.report#JsonReport)<br>
 [[module.report.humann2]]<br>
 [[module.report.otu]]<br>
 [[module.report.r]]<br>
