@@ -19,9 +19,11 @@
 [Kraken2Classifier](../wiki/module.seq#Kraken2Classifier)<br>
 [MetaphlanClassifier](../wiki/module.seq#MetaphlanClassifier)<br>
 **[*for 16S sequences*](../wiki/module.classifier.r16s)**<br>
+[QiimeClosedRefClassifier](../wiki/module.classifier.r16s#QiimeClosedRefClassifier)<br>
+[QiimeDeNovoClassifier](../wiki/module.classifier.r16s#QiimeDeNovoClassifier)<br>
+[QiimeOpenRefClassifier](../wiki/module.classifier.r16s#QiimeOpenRefClassifier)<br>
+[RdpClassifier](../wiki/module.classifier.r16s#RdpClassifier)<br>
 
-
-[[module.classifier.r16s]]<br>
 
 
 [[module.implicit]]<br>
