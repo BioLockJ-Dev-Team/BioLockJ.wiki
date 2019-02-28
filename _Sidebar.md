@@ -52,7 +52,12 @@
 **[*for pathway tables*](module.report.humann2)**<br>
 [[module.report.humann2]]<br>
 **[*for statistics and visualization*](module.report.r)**<br>
-[[module.report.r]]<br>
+[R_CalculateStats](module.report.r#R_CalculateStats)<br>
+[R_PlotEffectSize](module.report.r#R_PlotEffectSize)<br>
+[R_PlotMds](module.report.r#R_PlotMds)<br>
+[R_PlotOtus](module.report.r#R_PlotOtus)<br>
+[R_PlotPvalHistograms](module.report.r#R_PlotPvalHistograms)<br>
+
 
 
 [[module.implicit]]<br>
