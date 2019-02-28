@@ -10,7 +10,7 @@
 [API](https://msioda.github.io/BioLockJ/docs)<br>
 [[FAQ]]<br>
 
-### Available BioModules
+### BioModules
 
 **[Sequence Processing Modules](../wiki/module.seq)**<br>
 [AwkFastaConverter](../wiki/module.seq#AwkFastaConverter)<br>
@@ -60,10 +60,4 @@
 [R_PlotOtus](module.report.r#R_PlotOtus)<br>
 [R_PlotPvalHistograms](module.report.r#R_PlotPvalHistograms)<br>
 
-
-
-[[module.implicit]]<br>
-[[module.implicit.parser]]<br>
-[[module.implicit.parser.r16s]]<br>
-[[module.implicit.parser.wgs]]<br>
-[[module.implicit.qiime]]<br>
+**[Implicit Modules](../wiki/module.implicit)**<br>
