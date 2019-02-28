@@ -7,7 +7,7 @@ Modules in the **[biolockj.module.report.r](https://msioda.github.io/BioLockJ/do
 #### R_Module
 `cannot be included in the pipeline run order`
 
-[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/r/R_Module.html "view javadoc")  Abstract implementation of [ScriptModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/ScriptModule.html) that other R modules extend to inherit standard R script functionality.  Abstract modules cannot be included in the pipeline run order.
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/r/R_Module.html "view javadoc")  Abstract implementation of [ScriptModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/ScriptModule.html) that other R modules extend to inherit standard R script functionality.  Abstract modules cannot be included in the pipeline run order.
 
 [**Options:**](../wiki/Configuration#r "view r option descriptions")
 
@@ -28,7 +28,7 @@ Modules in the **[biolockj.module.report.r](https://msioda.github.io/BioLockJ/do
 #### R_CalculateStats
 `#BioModule biolockj.module.report.r.R_CalculateStats`
 
-[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/r/R_CalculateStats.html "view javadoc")  Generate a summary statistics table with [adjusted and unadjusted] [parameteric and non-parametirc] p-values and r<sup>2</sup> values for each reportable metadata field and each *report.taxonomyLevel* configured.
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/r/R_CalculateStats.html "view javadoc")  Generate a summary statistics table with [adjusted and unadjusted] [parameteric and non-parametirc] p-values and r<sup>2</sup> values for each reportable metadata field and each *report.taxonomyLevel* configured.
 
 [**Options:**](../wiki/Configuration#r_CalculateStats "view option descriptions")
 
@@ -40,7 +40,7 @@ Modules in the **[biolockj.module.report.r](https://msioda.github.io/BioLockJ/do
 #### R_PlotEffectSize
 `#BioModule biolockj.module.report.r.R_PlotEffectSize`
 
-[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/r/R_PlotEffectSize.html "view javadoc")  Generate horizontal barplot representing effect size (Cohen's d, r<sup>2</sup>, and/or fold change) for each reportable metadata field and each *report.taxonomyLevel* configured.
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/r/R_PlotEffectSize.html "view javadoc")  Generate horizontal barplot representing effect size (Cohen's d, r<sup>2</sup>, and/or fold change) for each reportable metadata field and each *report.taxonomyLevel* configured.
 
 [**Options:**](../wiki/Configuration#r_PlotEffectSize "view option descriptions")
 
@@ -60,7 +60,7 @@ Modules in the **[biolockj.module.report.r](https://msioda.github.io/BioLockJ/do
 #### R_PlotMds
 `#BioModule biolockj.module.report.r.R_PlotMds`
 
-[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/r/R_PlotMds.html "view javadoc")  Generate sets of multidimensional scaling plots showing 2 axes at a time (up to the <*r_PlotMds.numAxis*>th axis) with color coding based on each categorical metadata field (default) or by each field given in *r_PlotMds.reportFields*.
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/r/R_PlotMds.html "view javadoc")  Generate sets of multidimensional scaling plots showing 2 axes at a time (up to the <*r_PlotMds.numAxis*>th axis) with color coding based on each categorical metadata field (default) or by each field given in *r_PlotMds.reportFields*.
 
 [**Options:**](../wiki/Configuration#r "view option descriptions")
 
@@ -78,7 +78,7 @@ Modules in the **[biolockj.module.report.r](https://msioda.github.io/BioLockJ/do
 #### R_PlotOtus
 `#BioModule biolockj.module.report.r.R_PlotOtus`
 
-[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/r/R_PlotOtus.html "view javadoc")  Generate OTU-metadata box-plots and scatter-plots for each reportable metadata field and each *report.taxonomyLevel* configured
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/r/R_PlotOtus.html "view javadoc")  Generate OTU-metadata box-plots and scatter-plots for each reportable metadata field and each *report.taxonomyLevel* configured
 
 [**Options:**](../wiki/Configuration#r "view option descriptions")
 
@@ -96,7 +96,7 @@ Modules in the **[biolockj.module.report.r](https://msioda.github.io/BioLockJ/do
 #### R_PlotPvalHistograms
 `#BioModule biolockj.module.report.r.R_PlotPvalHistograms`
 
-[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/r/R_PlotPvalHistograms.html "view javadoc")  Generate p-value histograms for each reportable metadata field and each *report.taxonomyLevel* configured
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/r/R_PlotPvalHistograms.html "view javadoc")  Generate p-value histograms for each reportable metadata field and each *report.taxonomyLevel* configured
 
 [**Options:**](../wiki/Configuration#r "view option descriptions")
 
