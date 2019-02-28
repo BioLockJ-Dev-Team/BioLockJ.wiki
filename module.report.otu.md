@@ -1,8 +1,56 @@
-**[biolockj.module.report](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/package-summary.html)** modules normalize [ParserModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/ParserModule.html) output, merges the OTU tables with the metadata, and can generate various reports and notifications.
+# OTU report modules
 
-| Module | Config | Description | 
-| :--- | :--- | :--- | 
-| [CompileOtuCounts](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/otu/CompileOtuCounts.html) | | Compiles the counts from all OTU count files into a single summary OTU count file containing OTU counts for the entire dataset | 
-| [RarefyOtuCounts](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/otu/RarefyOtuCounts.html) | *rarefyOtuCounts.iterations*<br> *rarefyOtuCounts.lowAbundantCutoff*<br> *rarefyOtuCounts.quantile*<br> *rarefyOtuCounts.removeSamplesBelowQuantile*<br>  | Applies a mean iterative post-OTU classification rarefication algorithm so that each output sample will have approximately the same number of OTUs. | 
-| [RemoveLowOtuCounts](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/otu/RemoveLowOtuCounts.html) | *removeLowOtuCounts.minOtuCount* | Remove low OTU counts | 
-| [RemoveScarceOtuCounts](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/otu/RemoveScarceOtuCounts.html) | *removeScarceOtuCounts.cutoffPct* | Removes OTUs that are not found in enough samples. | 
+Modules in the **[biolockj.module.report](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/package-summary.html)** sub-pakcage normalize [ParserModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/ParserModule.html) output, merge the OTU tables with the metadata, or process OTU tables.
+
+----
+
+#### CompileOtuCounts
+`#BioModule biolockj.module.report.otu.CompileOtuCounts`
+
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/otu/CompileOtuCounts.html "view javadoc")  Compiles the counts from all OTU count files into a single summary OTU count file containing OTU counts for the entire dataset.
+
+[**Options:**](../wiki/Configuration#rarefyOtuCounts "view option descriptions")
+
+   - *rarefyOtuCounts.iterations* 
+   - *rarefyOtuCounts.lowAbundantCutoff*
+   - *rarefyOtuCounts.quantile*
+   - *rarefyOtuCounts.removeSamplesBelowQuantile*
+
+----
+
+#### RarefyOtuCounts
+`#BioModule biolockj.module.report.otu.RarefyOtuCounts`
+
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/otu/RarefyOtuCounts.html "view javadoc")  Applies a mean iterative post-OTU classification rarefication algorithm so that each output sample will have approximately the same number of OTUs.
+
+[**Options:**](../wiki/Configuration#rarefyOtuCounts "view option descriptions")
+
+   - *rarefyOtuCounts.iterations* 
+   - *rarefyOtuCounts.lowAbundantCutoff*
+   - *rarefyOtuCounts.quantile*
+   - *rarefyOtuCounts.removeSamplesBelowQuantile*
+
+----
+
+#### RemoveLowOtuCounts
+`#BioModule biolockj.module.report.otu.RemoveLowOtuCounts`
+
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/otu/RemoveLowOtuCounts.html "view javadoc")  Removes OTUs that are not found in enough samples.
+
+[**Options:**](../wiki/Configuration#report "view option descriptions")
+
+   - *report.minCount* 
+   - *report.numHits*
+
+----
+
+#### RemoveScarceOtuCounts
+`#BioModule biolockj.module.report.otu.RemoveScarceOtuCounts`
+
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/otu/RemoveScarceOtuCounts.html "view javadoc")  Removes OTUs that are not found in enough samples.
+
+[**Options:**](../wiki/Configuration#report "view option descriptions")
+
+   - *report.scarceCountCutoff* 
+
+----
