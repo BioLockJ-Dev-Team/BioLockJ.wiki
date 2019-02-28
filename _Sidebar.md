@@ -50,7 +50,9 @@
 [LogTransformTaxaTables](module.report.taxa#LogTransformTaxaTables)<br>
 [NormalizeTaxaTables](module.report.taxa#NormalizeTaxaTables)<br>
 **[*for pathway tables*](module.report.humann2)**<br>
-[[module.report.humann2]]<br>
+[AddMetadataToPathwayTables](module.report.humann2#AddMetadataToPathwayTables)<br>
+[RemoveLowPathwayCounts](module.report.humann2#RemoveLowPathwayCounts)<br>
+[RemoveScarcePathwayCounts](module.report.humann2#RemoveScarcePathwayCounts)<br>
 **[*for statistics and visualization*](module.report.r)**<br>
 [R_CalculateStats](module.report.r#R_CalculateStats)<br>
 [R_PlotEffectSize](module.report.r#R_PlotEffectSize)<br>
