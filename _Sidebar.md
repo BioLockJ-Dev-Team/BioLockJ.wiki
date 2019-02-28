@@ -43,7 +43,6 @@
 [RarefyOtuCounts](../wiki/module.report.otu#RarefyOtuCounts)<br>
 [RemoveLowOtuCounts](../wiki/module.report.otu#RemoveLowOtuCounts)<br>
 [RemoveScarceOtuCounts](../wiki/module.report.otu#RemoveScarceOtuCounts)<br>
-[Gunzipper](../wiki/module.report.otu#Gunzipper)<br>
 **[*for taxa tables*](module.report.taxa)**<br>
 [AddMetadataToOtuTables](module.report.taxa#AddMetadataToOtuTables)<br>
 [BuildTaxaTables](module.report.taxa#BuildTaxaTables)<br>
