@@ -1,25 +1,39 @@
-Pipeline execution is controlled by a single configuration file, which is passed to BioLockJ as a runtime parameter.  All properties can be configured in one file however the use of default configuration files can often improve the portability, maintainability, and readability of the project specific configuration files.  Our recommended approach is as follows:   
+Configuration files contain all system properties, program inputs, cutoff values, external dependencies, and format specifications used during pipeline execution.  
+BioLockJ takes a single configuration file as a runtime parameter.  Although all properties can be configured in one file, we recommend chaining default files through the project.defaultProps option. This can often improve the portability, maintainability, and readability of the project-specific configuration files.  
+
+Our recommended approach is as follows:   
 
 #### 1. Use [standard.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/standard.properties?raw=true) to assign universal default values:
-*  Set [input](#input), [mail](#mail), [[report]], & [R](#r) properties
+*  Set [input](#input), [mail](#mail), [report](#report), & [R](#r) properties
+*  We recommend using the [standard.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/standard.properties?raw=true) file packaged with BioLockJ under [resources/config/default/](https://github.com/msioda/BioLockJ/tree/master/resources/config/default).
 
-#### 2. Use environment.properties to assign envionment specific defaults 
-*  Set [cluster](Configuration#cluster) & [script](Configuration#script) properties
-*  Supply paths to key executables through [exe](Configuration#exe) properties
+#### 2. Use environment.properties to assign envionment-specific defaults 
+*  Set [cluster](#cluster) & [script](#script) properties
+*  Set paths to key executables through [exe](#exe) properties
 *  Set *project.defaultProps* = [standard.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/standard.properties?raw=true)
 *  Override [standard.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/standard.properties?raw=true) as needed
 
-#### 3. Create a new configuration file for each pipeline to assign project specific properties:
-*  Set BioModule execution order
-*  Set *project.defaultProps* = [cluster.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/copperhead.properties?raw=true)
-*  Override [cluster.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/copperhead.properties?raw=true) and as needed
-*  Classifier specific templates can be found [here]( https://github.com/msioda/BioLockJ/tree/master/resources/config/template ).  
+#### 3. Create a new configuration file for each pipeline to assign project-specific properties:
+*  Set the [BioModule execution order](#BioModule execution order)
+*  Set *project.defaultProps* = environment.properties
+*  Override environment.properties and standard.properties as needed
+*  Example project configuration files can be found in [templates]( https://github.com/msioda/BioLockJ/tree/master/resources/config/template ).  
 
-Configuration files contain all system properties, program inputs, cutoff values, external dependencies, and format specifications used during pipeline execution.  A copy of each configuration file is stored in the pipeline root directory to serve as primary project documentation.  Configuration settings are also output to the log file as a duplicate reference to help ensure pipeline results can be reproduced in the future.  
+A copy of each configuration file is stored in the pipeline root directory to serve as primary project documentation.  
 
-Properties are defined as name-value pairs (list-values are comma separated) with leading and trailing whitespace is removed) so "propName=x,y" is equivalent to "propName = x, y".
+## BioModule execution order
+
+To include a BioModule in your pipeline, add a `#BioModule` line to the top your configuration file, as shown in the examples found in [templates]( https://github.com/msioda/BioLockJ/tree/master/resources/config/template ).  Each line has the `#BioModule` keyword followed by the path to the jar file for that module.  For example:
+
+`#BioModule biolockj.module.seq.PearMergeReads`
+`#BioModule biolockj.module.classifier.wgs.Kraken2Classifier`
+`#BioModule biolockj.module.report.r.R_PlotMds`
+
+BioModules will be executed in the order they listed in here.  A typical pipeline contians one [classifier module](module.classifier).  Any number of [sequence pre-processing](module.seq) modules may come before the classifier module. Any number of [report modules](module.report) may come after the classifier module.  In addition to the BioModules specified in the configuration file, BioLockJ may add [implicit modules](module.implicit) that the are required by specified modules.
 
 ## Summary of Properties
+
+Properties are defined as name-value pairs. List-values are comma separated. Leading and trailing whitespace is removed so "propName=x,y" is equivalent to "propName = x, y".
 
 #### cluster
 | Property| Description |
