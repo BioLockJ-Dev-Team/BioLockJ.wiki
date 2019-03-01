@@ -14,7 +14,7 @@ Our recommended approach is as follows:
 *  Override [standard.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/standard.properties?raw=true) as needed
 
 #### 3. Create a new configuration file for each pipeline to assign project-specific properties:
-*  Set the [BioModule execution order](#BioModule execution order)
+*  Set the [BioModule execution order](#BioModule-execution-order)
 *  Set *project.defaultProps* = environment.properties
 *  Override environment.properties and standard.properties as needed
 *  Example project configuration files can be found in [templates]( https://github.com/msioda/BioLockJ/tree/master/resources/config/template ).  
@@ -25,11 +25,13 @@ A copy of each configuration file is stored in the pipeline root directory to se
 
 To include a BioModule in your pipeline, add a `#BioModule` line to the top your configuration file, as shown in the examples found in [templates]( https://github.com/msioda/BioLockJ/tree/master/resources/config/template ).  Each line has the `#BioModule` keyword followed by the path to the jar file for that module.  For example:
 
-`#BioModule biolockj.module.seq.PearMergeReads`
-`#BioModule biolockj.module.classifier.wgs.Kraken2Classifier`
-`#BioModule biolockj.module.report.r.R_PlotMds`
+```
+#BioModule biolockj.module.seq.PearMergeReads
+#BioModule biolockj.module.classifier.wgs.Kraken2Classifier
+#BioModule biolockj.module.report.r.R_PlotMds
+```
 
-BioModules will be executed in the order they listed in here.  A typical pipeline contians one [classifier module](module.classifier).  Any number of [sequence pre-processing](module.seq) modules may come before the classifier module. Any number of [report modules](module.report) may come after the classifier module.  In addition to the BioModules specified in the configuration file, BioLockJ may add [implicit modules](module.implicit) that the are required by specified modules.
+BioModules will be executed in the order they listed in here.  A typical pipeline contians one [classifier module](module.classifier).  Any number of [sequence pre-processing](module.seq) modules may come before the classifier module. Any number of [report modules](module.report) may come after the classifier module.  In addition to the BioModules specified in the configuration file, BioLockJ may add [implicit modules](module.implicit) that the are required by specified modules.  See [Example Pipeline](Example-Pipeline).
 
 ## Summary of Properties
 
