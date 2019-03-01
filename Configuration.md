@@ -1,10 +1,11 @@
 Pipeline execution is controlled by a single configuration file, which is passed to BioLockJ as a runtime parameter.  All properties can be configured in one file however the use of default configuration files can often improve the portability, maintainability, and readability of the project specific configuration files.  Our recommended approach is as follows:   
 
 #### 1. Use [standard.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/standard.properties?raw=true) to assign universal default values:
-*  Set input, mail, report, & R properties
+*  Set [input](#input), [mail](#mail), [[report]], & [R](#r) properties
 
-#### 2. Use [cluster.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/copperhead.properties?raw=true) to assign envionment specific defaults 
-*  Set cluster & script properties
+#### 2. Use environment.properties to assign envionment specific defaults 
+*  Set [cluster](Configuration#cluster) & [script](Configuration#script) properties
+*  Supply paths to key executables through [exe](Configuration#exe) properties
 *  Set *project.defaultProps* = [standard.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/standard.properties?raw=true)
 *  Override [standard.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/standard.properties?raw=true) as needed
 
