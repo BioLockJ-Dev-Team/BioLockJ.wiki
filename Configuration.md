@@ -176,7 +176,10 @@ Properties are defined as name-value pairs. List-values are comma separated. Lea
 | :--- | :--- |
 | *qiime.alphaMetrics* | Options listed online: [scikit-bio.org](scikit-bio.org/docs/latest/generated/skbio.diversity.alpha.html) |
 | *qiime.params* | Optional parameters passed to qiime scripts |
+| *qiime.pynastAlignDB* | File property to define ~/.qiime_config pynast_template_alignment_fp. If supplied, *qiime.refSeqDB* and *qiime.taxaDB* must also be supplied and all three must share some parent directory. |
+| *qiime.refSeqDB* | File property to define ~/.qiime_config pick_otus_reference_seqs_fp and assign_taxonomy_reference_seqs_fp. If supplied, *qiime.pynastAlignDB* and *qiime.taxaDB* must also be supplied and all three must share some parent directory. |
 | *qiime.removeChimeras* | Options: Y/N.  If Y, remove chimeras after open or de novo OTU picking using  *exe.vsearch* |
+| *qiime.taxaDB* | File property to define ~/.qiime_config assign_taxonomy_id_to_taxonomy_fp. If supplied, *qiime.pynastAlignDB* and *qiime.refSeqDB* must also be supplied and all three must share some parent directory. |
 
 #### [r](../wiki/module.report.r)
 | Property| Description |

@@ -21,7 +21,10 @@
 [**Options:**](../wiki/Configuration#qiime "view option descriptions")
 
    - *qiime.alphaMetrics*
+   - *qiime.pynastAlignDB*
+   - *qiime.refSeqDB*
    - *qiime.removeChimeras*
+   - *qiime.taxaDB*
 
 ----
 
