@@ -142,6 +142,12 @@ Properties are defined as name-value pairs. List-values are comma separated. Lea
 | *metadata.required* | Options: Y/N.  Require every sequence file has a corresponding row in metadata file |
 | *metadata.useEveryRow* | Options: Y/N.  Requires every metadata row to have a corresponding sequence file |
 
+#### [metaphlan2](module.classifier.wgs#MetaphlanClassifier)
+| Property | Description |
+| :--- | :--- |
+| *metaphlan2.db* | Directory property containing alternate database. Must always be paired with *metaphlan2.mpa_pkl* |
+| *metaphlan2.mpa_pkl* | File property containing path to the mpa_pkl file used to reference an alternate DB.  Must always be paired with *metaphlan2.db* |
+
 #### [multiplexer](../wiki/module.seq#multiplexer)
 | Property| Description |
 | :--- | :--- |
@@ -233,6 +239,7 @@ Properties are defined as name-value pairs. List-values are comma separated. Lea
 #### [rdp](../wiki/module.classifier.r16s#RdpClassifier)
 | Property| Description |
 | :--- | :--- |
+| *rdp.db* | File property used to define an alternate RDP database file |
 | *rdp.minThresholdScore* | Required RDP minimum threshold score for valid OTUs |
 | *rdp.jar* | File property for RDP java executable JAR |
 

@@ -41,13 +41,15 @@
 
 ----
 
-#### MetaphlanClassifier
-`#BioModule biolockj.module.classifier.wgs.MetaphlanClassifier`
+#### Metaphlan2Classifier
+`#BioModule biolockj.module.classifier.wgs.Metaphlan2Classifier`
 
-[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/classifier/wgs/MetaphlanClassifier.html "view javadoc")  Classify WGS samples with [MetaPhlAn](http://bitbucket.org/biobakery/metaphlan2).
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/classifier/wgs/Metaphlan2Classifier.html "view javadoc")  Classify WGS samples with [MetaPhlAn](http://bitbucket.org/biobakery/metaphlan2).
 
-[**Options:**](../wiki/Configuration#exe "view option descriptions")
+[**Options:**](../wiki/Configuration#metaphlan2 "view option descriptions")
 
    - *exe.python* 
+   - *metaphlan2.db*
+   - *metaphlan2.mpa_pkl*
 
 ----
