@@ -44,9 +44,12 @@
 
 [**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/classifier/r16s/RdpClassifier.html "view javadoc")  Classify 16s samples with [RDP](http://rdp.cme.msu.edu/classifier/classifier.jsp).   
 
-[**Options:**](../wiki/Configuration#exe "view option descriptions")
+[**Options:**](../wiki/Configuration#rdp "view option descriptions")
 
    - *exe.java* 
+   - *rdp.db*
+   - *rdp.jar*
+   - *rdp.minThresholdScore*
 
 ---
 

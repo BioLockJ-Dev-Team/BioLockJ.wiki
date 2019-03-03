@@ -243,8 +243,8 @@ Properties are defined as name-value pairs. List-values are comma separated. Lea
 | Property| Description |
 | :--- | :--- |
 | *rdp.db* | File property used to define an alternate RDP database file |
-| *rdp.minThresholdScore* | Required RDP minimum threshold score for valid OTUs |
 | *rdp.jar* | File property for RDP java executable JAR |
+| *rdp.minThresholdScore* | Required RDP minimum threshold score for valid OTUs |
 
 #### report
 | Property| Description |
