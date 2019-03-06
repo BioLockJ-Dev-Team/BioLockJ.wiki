@@ -142,7 +142,7 @@ Properties are defined as name-value pairs. List-values are comma separated. Lea
 | *metadata.required* | Options: Y/N.  Require every sequence file has a corresponding row in metadata file |
 | *metadata.useEveryRow* | Options: Y/N.  Requires every metadata row to have a corresponding sequence file |
 
-#### [metaphlan2](module.classifier.wgs#MetaphlanClassifier)
+#### [metaphlan2](module.classifier.wgs#Metaphlan2Classifier)
 | Property | Description |
 | :--- | :--- |
 | *metaphlan2.db* | Directory property containing alternate database. Must always be paired with *metaphlan2.mpa_pkl* |
