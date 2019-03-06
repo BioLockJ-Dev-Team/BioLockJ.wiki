@@ -1,7 +1,9 @@
 
-#### 1. Download & unpack the tarball: [biolock_v1_0.tar.gz](https://github.com/msioda/BioLockJ/raw/master/dist/biolockj_v1.0.tar.gz)
+#### 1. Download & unpack the tarball: [BioLockJ-0.9.4-beta](https://github.com/msioda/BioLockJ/archive/v0.9.4-beta.tar.gz) 
 
-        > tar -zxvf biolock_v1_0.tar.gz
+        > tar -zxf BioLockJ-0.9.4-beta
+
+Get the [latest release](https://github.com/msioda/BioLockJ/releases/latest).
 
 #### 2. Verify the release contents
 
