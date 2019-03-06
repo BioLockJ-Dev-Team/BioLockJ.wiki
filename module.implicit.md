@@ -40,6 +40,8 @@
 
 [**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/RegisterNumReads.html "view javadoc")  Add "Num_Reads" column to metadata file to document the total number of reads per sample. 
 
-[**Options:**](../wiki/Configuration#r "view option descriptions") *none*
+[**Options:**](../wiki/Configuration#report "view option descriptions")
+
+   - *report.numReads*
 
 ----
