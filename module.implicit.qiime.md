@@ -16,7 +16,7 @@
 #### QiimeClassifier
 `(added by BioLockJ) #BioModule biolockj.module.implicit.qiime.QiimeClassifier`
 
-[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/qiime/QiimeClassifier.html "view javadoc")  Generates bash script lines to summarize QIIME results, build taxonomy reports, and add alpha diversity metrics (if configured). 
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/qiime/QiimeClassifier.html "view javadoc")  Generates bash script lines to summarize QIIME results, build taxonomy reports, and add alpha diversity metrics (if configured). For a complete list of available metrics, see: <a href= "http://scikit-bio.org/docs/latest/generated/skbio.diversity.alpha.html" target="_top">http://scikit-bio.org/docs/latest/generated/skbio.diversity.alpha.html</a>
 
 [**Options:**](../wiki/Configuration#qiime "view option descriptions")
 
