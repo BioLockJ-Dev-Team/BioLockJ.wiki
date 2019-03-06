@@ -277,5 +277,5 @@ Properties are defined as name-value pairs. List-values are comma separated. Lea
 | Property| Description |
 | :--- | :--- |
 | *trimPrimers.filePath* | Path to file containing one primer sequence per line. | 
-| *trimPrimers.requirePrimer* | Options: Y/N. If Y, [TrimPrimers](https://msioda.github.io/BioLockJ/docs/biolockj/module/seq/TrimPrimers.html) will discard reads that do not include a primer sequence. |
+| *trimPrimers.requirePrimer* | Options: Y/N. If Y, [TrimPrimers](../wiki/module.seq#TrimPrimers) will discard reads that do not include a primer sequence. |
 
