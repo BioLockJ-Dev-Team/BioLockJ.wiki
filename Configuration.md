@@ -157,9 +157,9 @@ Properties are defined as name-value pairs. List-values are comma separated. Lea
 | Property| Description |
 | :--- | :--- |
 | *project.copyInput* | Options: Y/N.  If Y, copy *input.dirPaths* into a new directory under the project root directory |
-| *project.defaultDemultiplexer* | Assign module to demultiplex datasets.  Default = [Demultiplexer](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/Demultiplexer.html) |
-| *project.defaultFastaConverter* | Assign module to convert fastq sequence files into fasta format when required.  Default = [AwkFastaConverter](https://msioda.github.io/BioLockJ/docs/biolockj/module/seq/AwkFastaConverter.html) |
-| *project.defaultSeqMerger* | Assign module to merge paired reads when required.  Default = [PearMergeReads](https://msioda.github.io/BioLockJ/docs/biolockj/module/seq/PearMergeReads.html) |
+| *project.defaultDemultiplexer* | Assign module to demultiplex datasets.  Default = [Demultiplexer](../wiki/module.seq#Demultiplexer) |
+| *project.defaultFastaConverter* | Assign module to convert fastq sequence files into fasta format when required.  Default = [AwkFastaConverter](../wiki/module.seq#AwkFastaConverter) |
+| *project.defaultSeqMerger* | Assign module to merge paired reads when required.  Default = [PearMergeReads](../wiki/module.seq#PearMergeReads) |
 | *project.defaultProps* | Path to a default BioLockJ configuration file containing default property values that are overridden if defined in the primary configuration file  |
 | *project.deleteTempFiles* | Options: Y/N.  If Y, delete module temp dirs after execution |
 | *project.disableAddImplicitModules* | Options: Y/N.  If Y, implicit modules will not be added to the pipeline |
@@ -174,7 +174,7 @@ Properties are defined as name-value pairs. List-values are comma separated. Lea
 #### [qiime](../wiki/module.classifier.r16s)
 | Property| Description |
 | :--- | :--- |
-| *qiime.alphaMetrics* | Options listed online: [scikit-bio.org](scikit-bio.org/docs/latest/generated/skbio.diversity.alpha.html) |
+| *qiime.alphaMetrics* | Options listed online: [scikit-bio.org](http://scikit-bio.org/docs/latest/generated/skbio.diversity.alpha.html) |
 | *qiime.params* | Optional parameters passed to qiime scripts |
 | *qiime.pynastAlignDB* | File property to define ~/.qiime_config pynast_template_alignment_fp. If supplied, *qiime.refSeqDB* and *qiime.taxaDB* must also be supplied and all three must share some parent directory. |
 | *qiime.refSeqDB* | File property to define ~/.qiime_config pick_otus_reference_seqs_fp and assign_taxonomy_reference_seqs_fp. If supplied, *qiime.pynastAlignDB* and *qiime.taxaDB* must also be supplied and all three must share some parent directory. |
