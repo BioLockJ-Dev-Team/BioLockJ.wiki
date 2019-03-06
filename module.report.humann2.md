@@ -11,7 +11,9 @@ Modules in the **[biolockj.module.report.humann2](https://msioda.github.io/BioLo
 
 [**Options:**](../wiki/Configuration#humann2 "view option descriptions")
 
-   - to do
+   - *humann2.disablePathAbundance*
+   - *humann2.disablePathCoverage*
+   - *humann2.disableGeneFamilies*
 
 ---
 
@@ -20,30 +22,28 @@ Modules in the **[biolockj.module.report.humann2](https://msioda.github.io/BioLo
 
 [**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/humann2/AddMetadataToPathwayTables.html "view javadoc")  Add metadata columns to the OTU abundance tables.
 
-[**Options:**](../wiki/Configuration#humann2 "view option descriptions")
-
-   - to do
+[**Options:**](../wiki/Configuration#humann2 "view option descriptions") *none*
 
 ---
 
 #### RemoveLowPathwayCounts
 `#BioModule biolockj.module.report.humann2.RemoveLowPathwayCounts`
 
-[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/humann2/RemoveLowPathwayCounts.html "view javadoc")  TBD
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/humann2/RemoveLowPathwayCounts.html "view javadoc")  This BioModule Pathway counts below a configured threshold to zero.  These low sample counts are assumed to be miscategorized or genomic contamination.
 
-[**Options:**](../wiki/Configuration#humann2 "view option descriptions")
+[**Options:**](../wiki/Configuration#report "view option descriptions")
 
-   - to do
+   - *report.minCount*
 
 ----
 
 #### RemoveScarcePathwayCounts
 `#BioModule biolockj.module.report.humann2.RemoveScarcePathwayCounts`
 
-[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/humann2/RemoveScarcePathwayCounts.html "view javadoc")  TBD
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/humann2/RemoveScarcePathwayCounts.html "view javadoc")  This BioModule removes scarce pathways not found in enough samples.  Each pathway must be found in a configurable percentage of samples to be retained.
 
-[**Options:**](../wiki/Configuration#humann2 "view option descriptions")
+[**Options:**](../wiki/Configuration#report "view option descriptions")
 
-   - to do
+   - *report.scarceCountCutoff*
 
 ----
