@@ -35,7 +35,7 @@ Modules in the **[biolockj.module.report](https://msioda.github.io/BioLockJ/docs
 #### RemoveLowOtuCounts
 `#BioModule biolockj.module.report.otu.RemoveLowOtuCounts`
 
-[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/otu/RemoveLowOtuCounts.html "view javadoc")  Removes OTUs that are not found in enough samples.
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/otu/RemoveLowOtuCounts.html "view javadoc")  Removes OTUs with counts below *report.minCount*.
 
 [**Options:**](../wiki/Configuration#report "view option descriptions")
 
