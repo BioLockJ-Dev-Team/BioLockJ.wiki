@@ -157,7 +157,7 @@ Properties are defined as name-value pairs. List-values are comma separated. Lea
 | Property| Description |
 | :--- | :--- |
 | *project.copyInput* | Options: Y/N.  If Y, copy *input.dirPaths* into a new directory under the project root directory |
-| *project.defaultDemultiplexer* | Assign module to demultiplex datasets.  Default = [Demultiplexer](../wiki/module.seq#Demultiplexer) |
+| *project.defaultDemultiplexer* | Assign module to demultiplex datasets.  Default = [Demultiplexer](../wiki/module.implicit#Demultiplexer) |
 | *project.defaultFastaConverter* | Assign module to convert fastq sequence files into fasta format when required.  Default = [AwkFastaConverter](../wiki/module.seq#AwkFastaConverter) |
 | *project.defaultSeqMerger* | Assign module to merge paired reads when required.  Default = [PearMergeReads](../wiki/module.seq#PearMergeReads) |
 | *project.defaultProps* | Path to a default BioLockJ configuration file containing default property values that are overridden if defined in the primary configuration file  |
