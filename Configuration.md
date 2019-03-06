@@ -112,12 +112,12 @@ Properties are defined as name-value pairs. List-values are comma separated. Lea
 #### [kraken](../wiki/module.classifier.wgs#KrakenClassifier)
 | Property| Description |
 | :--- | :--- |
-| *kraken.db* | Path to [KRAKEN](http://ccb.jhu.edu/software/kraken/) database |
+| *kraken.db* | Path to database for [KRAKEN](../wiki/module.classifier.wgs#KrakenClassifier) |
 
 #### [kraken2](../wiki/module.classifier.wgs#Kraken2Classifier)
 | Property| Description |
 | :--- | :--- |
-| *kraken2.db* | Path to 2 [KRAKEN](http://ccb.jhu.edu/software/kraken/MANUAL.html) database |
+| *kraken2.db* | Path to database for [KRAKEN2](../wiki/module.classifier.wgs#Kraken2Classifier) |
 
 #### [mail](../wiki/module.report#Email)
 | Property| Description |
