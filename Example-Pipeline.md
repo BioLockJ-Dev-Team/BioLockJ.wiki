@@ -2,7 +2,7 @@ In our example analysis, we investigate the differences between the microbiome o
 https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-017-0338-7
 
 #### Step 1: Prepare BioLockJ Config File
-The BioLockJ project Config [chinaKrakenFullDB.properties]( https://github.com/msioda/BioLockJ/blob/master/resources/config/china/wgs/chinaKrakenFullDB.properties?raw=true) lists 5 BioModules to run (lines 3-7) + 13 properties:  
+The BioLockJ project Config chinaKrakenFullDB.properties lists 5 BioModules to run (lines 3-7) + 13 properties:  
 
       #BioModule biolockj.module.implicit.RegisterNumReads
       #BioModule biolockj.module.classifier.wgs.KrakenClassifier
@@ -10,21 +10,21 @@ The BioLockJ project Config [chinaKrakenFullDB.properties]( https://github.com/m
       #BioModule biolockj.module.report.r.R_PlotPvalHistograms
       #BioModule biolockj.module.report.r.R_PlotOtus
 
-In addition to the 5 listed BioModules, 4  additional implicit BioModules will also run: 
+In addition to the 5 listed BioModules, 4  additional [implicit BioModules](../wiki/module.implicit) will also run: 
 
 | Mod# | Module | Description |
 | :-- | :-- | :-- |
-| 1 | [ImportMetadata](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/ImportMetadata.html) | Always run 1st (for all pipelines) |
-| 2 | [KrakenParser](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/wgs/KrakenParser.html) | Always run after [KrakenClassifier](https://msioda.github.io/BioLockJ/docs/biolockj/module/classifier/wgs/KrakenClassifier.html) |
-| 3 | [AddMetadataToOtuTables](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/AddMetadataToOtuTables.html) | Always run just before the 1st R module |  
-| 4 | [CalculateStats](https://msioda.github.io/BioLockJ/docs/biolockj/module/r/CalculateStats.html) | Always run as the 1st R module. |  
+| 1 | [ImportMetadata](../wiki/module.implicit#ImportMetadata) | Always run 1st (for all pipelines) |
+| 2 | [KrakenParser](../wiki/module.implicit.parser.wgs#KrakenParser) | Always run after [KrakenClassifier](../wiki/module.classifier.wgs#KrakenClassifier) |
+| 3 | [AddMetadataToOtuTables](../wiki/module.report.taxa#AddMetadataToOtuTables) | Always run just before the 1st R module |  
+| 4 | [CalculateStats](../wiki/module.report.r#R_CalculateStats) | Always run as the 1st R module. |  
 
 Key properties:<br>
 
 | Line# | Property | Description |
 | :-- | :-- | :-- |
 | 08 | *cluster.jobHeader* | Each script will run on 1 node, 16 cores, and 128GB RAM for up to 30 minutes |
-| 10 | *project.defaultProps* | Default config file defines most properties – see [copperhead.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/copperhead.properties?raw=true) |
+| 10 | *project.defaultProps* | Default config file defines most properties – in this case copperhead.properties |
 | 12 | *input.dirPaths* | Directory path containing 40 gzipped whole genome sequencing (WGS) fastq files |
 | 18 | *metadata.filePath* | Metadata file path: [chinaMetadata.tsv]( https://github.com/msioda/BioLockJ/blob/master/resources/metadata/chinaMetadata.tsv?raw=true) |
 
@@ -38,7 +38,7 @@ BioLockJ must associate sequence files in *input.dirPaths* with the correct meta
 Sample IDs from 1st column of the metadata file: 081A, 082A, 083A...etc.  
 Sequence file names: 081A_R1.fq.gz, 082A_R1.fq.gz, 083A_R1.fq.gz...etc.  
 
-The default Config file [copperhead.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/copperhead.properties?raw=true) has its own default Config file [standard.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/standard.properties?raw=true) which defines the property *input.suffixFw=_R1*.  As a result, all characters starting with (and including) “_R1” are ignored when matching the file name to the metadata sample ID. 
+The default Config file, copperhead.properties, has its own default Config file [standard.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/standard.properties?raw=true) which defines the property *input.suffixFw=_R1*.  As a result, all characters starting with (and including) “_R1” are ignored when matching the file name to the metadata sample ID. 
 
 #### Step 2: Run BioLockJ Pipeline
       > biolockj ~/chinaKrakenFullDB.properties
@@ -46,8 +46,6 @@ The default Config file [copperhead.properties](https://github.com/msioda/BioLoc
   - Look in the BioLockJ pipeline output directory defined by $BLJ_PROJ for a new pipeline directory named after the property file + today’s date:  ~/projects/chinaKrakenFullDB_2018Apr09
   - The 5 configured modules have run in order, with the addition of 2 implicit modules (1st and last) which are added to all pipelines automatically.
   - The biolockjComplete file indicates the pipeline ran successfully.
-
-![alt text](https://github.com/msioda/BioLockJ/blob/master/docs/example/samplePipeline.png "Sample Pipeline")
 
 #### Step 3: Review Pipeline Summary
   - Run the [blj_summary](https://github.com/msioda/BioLockJ/blob/master/script/blj_summary?raw=true)  command to review the pipeline execution summary.
@@ -58,10 +56,10 @@ The default Config file [copperhead.properties](https://github.com/msioda/BioLoc
 
 
 #### Step 4: Download R Reports
-  - Run the [blj_scp](https://github.com/msioda/BioLockJ/blob/master/script/blj_scp?raw=true) command to get the command needed to download the analysis. 
+  - Run the [blj_download](https://github.com/msioda/BioLockJ/blob/master/script/blj_download?raw=true) command to get the command needed to download the analysis. 
 
-        > blj_scp
-        > scp -rp msioda@hpc.uncc.edu:/nobackup/afodor_research/msioda/blj_v1.0/chinaKrakenFullDB_2018Apr09/4_RReport/output ~/projects/downloads/chinaKrakenFullDB_2018Apr09
+        > blj_download
+        > rsync
 
 #### Step 5: Analyze R Reports
   - Open *downloadDir* on your local filesystem to review the analysis.  This directory contains:
