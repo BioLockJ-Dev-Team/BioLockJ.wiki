@@ -9,12 +9,7 @@ Modules in the **[biolockj.module.report](https://msioda.github.io/BioLockJ/docs
 
 [**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/otu/CompileOtuCounts.html "view javadoc")  Compiles the counts from all OTU count files into a single summary OTU count file containing OTU counts for the entire dataset.
 
-[**Options:**](../wiki/Configuration#rarefyOtuCounts "view option descriptions")
-
-   - *rarefyOtuCounts.iterations* 
-   - *rarefyOtuCounts.lowAbundantCutoff*
-   - *rarefyOtuCounts.quantile*
-   - *rarefyOtuCounts.removeSamplesBelowQuantile*
+[**Options:**](../wiki/Configuration "view option descriptions") *none*
 
 ----
 
