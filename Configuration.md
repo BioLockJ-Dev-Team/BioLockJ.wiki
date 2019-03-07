@@ -109,6 +109,11 @@ Properties are defined as name-value pairs. List-values are comma separated. Lea
 | *input.trimPrefix* | For files named by Sample ID, provide the prefix preceding the ID to trim when extracting Sample ID.  For multiplexed sequences, provide any characters in the sequence header preceding the ID. For fastq, this value could be “@” if the sample ID was added to the header immediately after the "@" symbol. |
 | *input.trimSuffix* | For files named by Sample ID, provide the suffix after the ID, often this is just the file extension.  Do not include read direction indicators listed in *input.suffixFw/input.suffixRv*. For multiplexed sequences, provide 1st character in the sequence header found after every embedded Sample ID.  If undefined, “_” is used as the default end-of-sample-ID delimiter. |
 
+#### [kneaddata](../wiki.module.seq#KneadData)
+| Property| Description |
+| :--- | :--- |
+| *kneaddata.dbs* | Path to database for [KneadData program](https://bitbucket.org/biobakery/kneaddata/wiki/Home) |
+
 #### [kraken](../wiki/module.classifier.wgs#KrakenClassifier)
 | Property| Description |
 | :--- | :--- |

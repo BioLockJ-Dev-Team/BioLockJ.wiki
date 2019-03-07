@@ -27,10 +27,10 @@ Modules from the **[biolockj.module.seq](https://msioda.github.io/BioLockJ/docs/
 
 ----
 
-#### KneadDataSanitizer
-`#BioModule biolockj.module.seq.KneadDataSanitizer`
+#### KneadData
+`#BioModule biolockj.module.seq.KneadData`
 
-[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/seq/KneadDataSanitizer.html "view javadoc")  Runs the Biobakery [KneadData program](https://bitbucket.org/biobakery/kneaddata/wiki/Home) to remove contaminated DNA.    
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/seq/KneadData.html "view javadoc")  Runs the Biobakery [KneadData program](https://bitbucket.org/biobakery/kneaddata/wiki/Home) to remove contaminated DNA.    
 
 [**Options:**](../wiki/Configuration#kneaddata "view option descriptions")
 
@@ -68,7 +68,7 @@ Modules from the **[biolockj.module.seq](https://msioda.github.io/BioLockJ/docs/
 #### RarefySeqs
 `#BioModule biolockj.module.seq.RarefySeqs`
 
-[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/seq/Rarefier.html "view javadoc")  Randomly select samples to reduce all samples to the configured maximum.<br> Samples with less than the minimum number of reads are discarded.     
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/seq/RarefySeqs.html "view javadoc")  Randomly select samples to reduce all samples to the configured maximum.<br> Samples with less than the minimum number of reads are discarded.     
 
 [**Options:**](../wiki/Configuration#rarefySeqs "view option descriptions")
 
