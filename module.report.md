@@ -33,6 +33,9 @@ This package contains the following sub-packages:
 
 [**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/JsonReport.html "view javadoc")  This module builds a JSON file from the [ParserModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/ParserModule.html) output.
 
-[**Options:**](../wiki/Configuration#mail "view option descriptions") *none*
+[**Options:**](../wiki/Configuration#report "view option descriptions") 
+
+   - *report.logBase*
+   - *report.taxonomyLevels*
 
 ---
