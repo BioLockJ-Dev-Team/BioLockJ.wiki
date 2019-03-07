@@ -2,10 +2,10 @@ Modules in the **[biolockj.module.report.taxa](https://msioda.github.io/BioLockJ
 
 ---
 
-#### AddMetadataToOtuTables
-`#BioModule biolockj.module.report.taxa.AddMetadataToOtuTables`
+#### AddMetadataToTaxaTables
+`#BioModule biolockj.module.report.taxa.AddMetadataToTaxaTables`
 
-[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/taxa/AddMetadataToOtuTables.html "view javadoc")  Map metadata onto taxa tables using sample ID.
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/taxa/AddMetadataToTaxaTables.html "view javadoc")  Map metadata onto taxa tables using sample ID.
 
 [**Options:**](../wiki/Configuration#metadata "view option descriptions")
 
