@@ -11,7 +11,9 @@ Implicit modules are ignored if included in the Config file unless *project.allo
 
 [**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/r16s/RdpParser.html "view javadoc")  Build OTU tables from [RDP](http://rdp.cme.msu.edu/classifier/classifier.jsp) reports. 
 
-[**Options:**](../wiki/Configuration "view option descriptions") *none*
+[**Options:**](../wiki/Configuration#rdp "view option descriptions")
+
+  - *rdp.minThresholdScore*
 
 ----
 
@@ -20,8 +22,6 @@ Implicit modules are ignored if included in the Config file unless *project.allo
 
 [**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/r16s/QiimeParser.html "view javadoc")  Build OTU tables from [QIIME](http://qiime.org) summarize_taxa.py otu_table text file reports.
 
-[**Options:**](../wiki/Configuration#rdp "view option descriptions")
-
-  - *rdp.minThresholdScore*
+[**Options:**](../wiki/Configuration "view option descriptions") *none*
 
 ----
