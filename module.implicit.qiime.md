@@ -31,7 +31,7 @@
 #### MergeQiimeOtuTables
 `(added by BioLockJ) #BioModule biolockj.module.implicit.qiime.MergeQiimeOtuTables`
 
-[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/qiime/MergeQiimeOtuTables.html "view javadoc")  This module runs the QIIME script [merge_otu_tables.py](http://qiime.org/scripts/merge_otu_tables.html) to combine the multiple otu_table.biom files output by its required prerequisite module [QiimeClosedRefClassifier](https://msioda.github.io/BioLockJ/docs/biolockj/module/classifier/r16s/QiimeClosedRefClassifier.html), so is only necessary if #samples > *script.batchSize*.  
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/qiime/MergeQiimeOtuTables.html "view javadoc")  This module runs the QIIME script [merge_otu_tables.py](http://qiime.org/scripts/merge_otu_tables.html) to combine the multiple otu_table.biom files output by its required prerequisite module [QiimeClosedRefClassifier](../wiki/module.classifier.r16s#QiimeClosedRefClassifier), so is only necessary if #samples > *script.batchSize*.  
 
 [**Options:**](../wiki/Configuration#qiime "view option descriptions") *none*
 
