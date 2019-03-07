@@ -5,9 +5,9 @@
 #### Humann2Parser
 `(added by BioLockJ) #BioModule biolockj.module.implicit.parser.wgs.Humann2Parser`
 
-[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/wgs/Humann2Parser.html "view javadoc")  Build OTU tables from [HumanN2](https://bitbucket.org/biobakery/humann2) output. 
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/wgs/Humann2Parser.html "view javadoc")  Build OTU tables from [HumanN2 classifier module](../wiki/module.classifier.wgs#Humann2Classifier) output. 
 
-[**Options:**](../wiki/Configuration#kraken "view option descriptions") *none*
+[**Options:**](../wiki/Configuration#humann2 "view option descriptions") *none*
 
 ----
 
@@ -29,10 +29,10 @@
 
 ----
 
-#### MetaphlanParser
+#### Metaphlan2Parser
 `(added by BioLockJ) #BioModule biolockj.module.implicit.parser.wgs.MetaphlanParser`
 
-[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/wgs/MetaphlanParser.html "view javadoc")  Build OTU tables from [MetaPhlAn](http://bitbucket.org/biobakery/metaphlan2) reports.   
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/wgs/Metaphlan2Parser.html "view javadoc")  Build OTU tables from [Metaphlan2 classifier module](../wiki/module.classifier.wgs#Metaphlan2Classifier) reports.   
 
 [**Options:**](../wiki/Configuration "view option descriptions") *none*
 
