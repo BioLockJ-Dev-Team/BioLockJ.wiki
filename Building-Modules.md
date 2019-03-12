@@ -84,7 +84,7 @@ To avoid running code on the cluster head node, a temporary instance of BioLockJ
 | getLine() | Get the classifier report line used to create the node. |
 | getOtuMap() | This map may contain 1 element for each of the *report.taxonomyLevels* and is populated by addOtu(level, otu).  |
 | getSampleId() | Get the sample ID to which the OTU belongs. |
-| report() | Print node info to log file as DEBUG line - not visible unless *project.logLevel=DEBUG*.  |
+| report() | Print node info to log file as DEBUG line - not visible unless *pipeline.logLevel=DEBUG*.  |
 | setCount(num) | Set the OTU count. |
 | setLine(line) | Set the classifier report line used to create the node. |
 | setSampleId(id) | set the sample ID to which the OTU belongs. |

@@ -1,5 +1,5 @@
 Configuration files contain all system properties, program inputs, cutoff values, external dependencies, and format specifications used during pipeline execution.  
-BioLockJ takes a single configuration file as a runtime parameter.  Although all properties can be configured in one file, we recommend chaining default files through the project.defaultProps option. This can often improve the portability, maintainability, and readability of the project-specific configuration files.  
+BioLockJ takes a single configuration file as a runtime parameter.  Although all properties can be configured in one file, we recommend chaining default files through the pipeline.defaultProps option. This can often improve the portability, maintainability, and readability of the project-specific configuration files.  
 
 Our recommended approach is as follows:   
 
@@ -10,12 +10,12 @@ Our recommended approach is as follows:
 #### 2. Use environment.properties to assign envionment-specific defaults 
 *  Set [cluster](#cluster) & [script](#script) properties
 *  Set paths to key executables through [exe](#exe) properties
-*  Set *project.defaultProps* = [standard.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/standard.properties?raw=true)
+*  Set *pipeline.defaultProps* = [standard.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/standard.properties?raw=true)
 *  Override [standard.properties](https://github.com/msioda/BioLockJ/blob/master/resources/config/default/standard.properties?raw=true) as needed
 
 #### 3. Create a new configuration file for each pipeline to assign project-specific properties:
 *  Set the [BioModule execution order](#BioModule-execution-order)
-*  Set *project.defaultProps* = environment.properties
+*  Set *pipeline.defaultProps* = environment.properties
 *  Override environment.properties and standard.properties as needed
 *  Example project configuration files can be found in [templates]( https://github.com/msioda/BioLockJ/tree/master/resources/config/template ).  
 
@@ -161,20 +161,20 @@ Properties are defined as name-value pairs. List-values are comma separated. Lea
 #### project
 | Property| Description |
 | :--- | :--- |
-| *project.copyInput* | Options: Y/N.  If Y, copy *input.dirPaths* into a new directory under the project root directory |
-| *project.defaultDemultiplexer* | Assign module to demultiplex datasets.  Default = [Demultiplexer](../wiki/module.implicit#Demultiplexer) |
-| *project.defaultFastaConverter* | Assign module to convert fastq sequence files into fasta format when required.  Default = [AwkFastaConverter](../wiki/module.seq#AwkFastaConverter) |
-| *project.defaultSeqMerger* | Assign module to merge paired reads when required.  Default = [PearMergeReads](../wiki/module.seq#PearMergeReads) |
-| *project.defaultProps* | Path to a default BioLockJ configuration file containing default property values that are overridden if defined in the primary configuration file  |
-| *project.deleteTempFiles* | Options: Y/N.  If Y, delete module temp dirs after execution |
-| *project.disableAddImplicitModules* | Options: Y/N.  If Y, implicit modules will not be added to the pipeline |
-| *project.disableAddPreReqModules* | Options: Y/N.  If Y, prerequisite modules will not be added to the pipeline. |
-| *project.downloadDir* | The pipeline summary includes an scp command for the user to download the pipeline analysis if executed on a cluster server.  This property defines the target directory on the users workstation to which the analysis will be downloaded. |
-| *project.env* | Options: aws, cluster, local.  Describes runtime environment |
-| *project.limitDebugClasses* | used to limit classes that log debug statements |
-| *project.logLevel* | Options: DEBUG, INFO, WARN, ERROR.  Determines Java log level sensitivity |
-| *project.permissions* | Set chmod -R command security bits on pipeline root directory (Ex. 770) |
-| *project.userProfile* | Bash users typically use ~/.bash_profile (the standard default). |
+| *pipeline.copyInput* | Options: Y/N.  If Y, copy *input.dirPaths* into a new directory under the project root directory |
+| *pipeline.defaultDemultiplexer* | Assign module to demultiplex datasets.  Default = [Demultiplexer](../wiki/module.implicit#Demultiplexer) |
+| *pipeline.defaultFastaConverter* | Assign module to convert fastq sequence files into fasta format when required.  Default = [AwkFastaConverter](../wiki/module.seq#AwkFastaConverter) |
+| *pipeline.defaultSeqMerger* | Assign module to merge paired reads when required.  Default = [PearMergeReads](../wiki/module.seq#PearMergeReads) |
+| *pipeline.defaultProps* | Path to a default BioLockJ configuration file containing default property values that are overridden if defined in the primary configuration file  |
+| *pipeline.deleteTempFiles* | Options: Y/N.  If Y, delete module temp dirs after execution |
+| *pipeline.disableAddImplicitModules* | Options: Y/N.  If Y, implicit modules will not be added to the pipeline |
+| *pipeline.disableAddPreReqModules* | Options: Y/N.  If Y, prerequisite modules will not be added to the pipeline. |
+| *pipeline.downloadDir* | The pipeline summary includes an scp command for the user to download the pipeline analysis if executed on a cluster server.  This property defines the target directory on the users workstation to which the analysis will be downloaded. |
+| *pipeline.env* | Options: aws, cluster, local.  Describes runtime environment |
+| *pipeline.limitDebugClasses* | used to limit classes that log debug statements |
+| *pipeline.logLevel* | Options: DEBUG, INFO, WARN, ERROR.  Determines Java log level sensitivity |
+| *pipeline.permissions* | Set chmod -R command security bits on pipeline root directory (Ex. 770) |
+| *pipeline.userProfile* | Bash users typically use ~/.bash_profile (the standard default). |
 
 #### [qiime](../wiki/module.classifier.r16s)
 | Property| Description |

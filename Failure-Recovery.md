@@ -16,7 +16,7 @@
         > cat "$HOME/biolockj_FATAL_ERROR_*"
 
   - The most common culprits are:  
-    + *project.defaultProps*
+    + *pipeline.defaultProps*
     + Missing/invalid $BLJ_PROJ directory set by the [install](https://github.com/msioda/BioLockJ/blob/master/install?raw=true) script
 
         > echo $BLJ_PROJ

@@ -24,7 +24,7 @@ Key properties:<br>
 | Line# | Property | Description |
 | :-- | :-- | :-- |
 | 08 | *cluster.jobHeader* | Each script will run on 1 node, 16 cores, and 128GB RAM for up to 30 minutes |
-| 10 | *project.defaultProps* | Default config file defines most properties – in this case copperhead.properties |
+| 10 | *pipeline.defaultProps* | Default config file defines most properties – in this case copperhead.properties |
 | 12 | *input.dirPaths* | Directory path containing 40 gzipped whole genome sequencing (WGS) fastq files |
 | 18 | *metadata.filePath* | Metadata file path: [chinaMetadata.tsv]( https://github.com/msioda/BioLockJ/blob/master/resources/metadata/chinaMetadata.tsv?raw=true) |
 

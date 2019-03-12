@@ -9,7 +9,7 @@
 
 * Look in the error message found in $HOME/biolockj_FATAL_ERROR_* for a reference to one of your Config file parameters, the most common culprit is:  
 
-  - *project.defaultProps*
+  - *pipeline.defaultProps*
   - $BLJ_PROJ misconfigured in /script/blj_config
 
 ---
