@@ -158,13 +158,14 @@ Properties are defined as name-value pairs. List-values are comma separated. Lea
 | :--- | :--- |
 | *multiplexer.gzip* | Options: Y/N.  If Y, gzip the multiplexed output |
 
-#### project
+#### pipeline
 | Property| Description |
 | :--- | :--- |
 | *pipeline.copyInput* | Options: Y/N.  If Y, copy *input.dirPaths* into a new directory under the project root directory |
 | *pipeline.defaultDemultiplexer* | Assign module to demultiplex datasets.  Default = [Demultiplexer](../wiki/module.implicit#Demultiplexer) |
 | *pipeline.defaultFastaConverter* | Assign module to convert fastq sequence files into fasta format when required.  Default = [AwkFastaConverter](../wiki/module.seq#AwkFastaConverter) |
 | *pipeline.defaultSeqMerger* | Assign module to merge paired reads when required.  Default = [PearMergeReads](../wiki/module.seq#PearMergeReads) |
+| *pipeline.defaultStatsModule* | Java class name for default module used generate p-value and other stats |
 | *pipeline.defaultProps* | Path to a default BioLockJ configuration file containing default property values that are overridden if defined in the primary configuration file  |
 | *pipeline.deleteTempFiles* | Options: Y/N.  If Y, delete module temp dirs after execution |
 | *pipeline.disableAddImplicitModules* | Options: Y/N.  If Y, implicit modules will not be added to the pipeline |
