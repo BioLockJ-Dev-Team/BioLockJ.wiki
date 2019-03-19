@@ -27,7 +27,7 @@
 [Humann2Classifier](../wiki/module.classifier.wgs#Humann2Classifier)<br>
 [KrakenClassifier](../wiki/module.classifier.wgs#KrakenClassifier)<br>
 [Kraken2Classifier](../wiki/module.classifier.wgs#Kraken2Classifier)<br>
-[MetaphlanClassifier](../wiki/module.classifier.wgs#MetaphlanClassifier)<br>
+[Metaphlan2Classifier](../wiki/module.classifier.wgs#Metaphlan2Classifier)<br>
 **[*for 16S sequences*](../wiki/module.classifier.r16s)**<br>
 [QiimeClosedRefClassifier](../wiki/module.classifier.r16s#QiimeClosedRefClassifier)<br>
 [QiimeDeNovoClassifier](../wiki/module.classifier.r16s#QiimeDeNovoClassifier)<br>
