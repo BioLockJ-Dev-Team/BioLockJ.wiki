@@ -37,6 +37,14 @@ BioModules will be executed in the order they are listed in here.  A typical pip
 
 Properties are defined as name-value pairs. List-values are comma separated. Leading and trailing whitespace is removed so "propName=x,y" is equivalent to "propName = x, y".
 
+#### aws
+| Property| Description |
+| :--- | :--- |
+| *aws.profile* | String |
+| *aws.ram* | AWS memory applied through Nextflow.  example value: "8 GB" |
+| *aws.stack* | String |
+| *aws.s3* | String |
+
 #### cluster
 | Property| Description |
 | :--- | :--- |
@@ -95,6 +103,8 @@ Properties are defined as name-value pairs. List-values are comma separated. Lea
 | *humann2.disableGeneFamilies* | Options: Y/N.  If Y, disable HumanN2 Gene Family report |
 | *humann2.disablePathAbundance* | Options: Y/N.  If Y, disable HumanN2 Pathway Abundance report |
 | *humann2.disablePathCoverage* | Options: Y/N.  If Y, disable HumanN2 Pathway Coverage report |
+| *humann2.keepUnintegrated* | Options: Y/N.  If Y, keep UNINTEGRATED column in count tables (otherwise this column is dropped) |
+| *humann2.keepUnmapped* | Options: Y/N.  If Y, keep UNMAPPED column in count tables (otherwise this column is dropped) |
 | *humann2.nuclDB* | Directory property may contain multiple nucleotide database files |
 | *humann2.protDB* | Directory property may contain protein nucleotide database files |
 
