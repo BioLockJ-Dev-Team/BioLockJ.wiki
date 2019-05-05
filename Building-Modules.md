@@ -1,6 +1,14 @@
 #### Any Java class that implements the [BioModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/BioModule.html) interface can be added to a BioLockJ pipeline.
 
-The BioLockJ v1.0 implementation is currently focused on metagenomics analysis, but the generalized application framework is not limited to this domain.  Users can implement new BioModules to automate a wide variety of bioinformatics and report analytics.  The [BioModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/BioModule.html) interface was designed so that users can develop new modules on their own.  To create a new [BioModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/BioModule.html), simply extend one of the abstract Java superclasses, code it's abstract methods, and add it to your pipeline with #BioModule tag your Config file:<br>
+The BioLockJ v1.0 implementation is currently focused on metagenomics analysis, but the generalized application framework is not limited to this domain.  Users can implement new BioModules to automate a wide variety of bioinformatics and report analytics.  The [BioModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/BioModule.html) interface was designed so that users can develop new modules on their own.  
+
+## Beginners
+
+See the BioModule hello world tutorial.
+
+## Coding your module
+
+To create a new [BioModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/BioModule.html), simply extend one of the abstract Java superclasses, code it's abstract methods, and add it to your pipeline with #BioModule tag your Config file:<br>
 1. [BioModuleImpl](https://msioda.github.io/BioLockJ/docs/biolockj/module/BioModuleImpl.html): Extend if a more specific interface does not apply
 1. [ScriptModuleImpl](https://msioda.github.io/BioLockJ/docs/biolockj/module/ScriptModuleImpl.html): Extend if your module generates and executes bash scripts
 1. [JavaModuleImpl](https://msioda.github.io/BioLockJ/docs/biolockj/module/JavaModuleImpl.html): Extend if your module only runs Java code 
@@ -91,3 +99,9 @@ To avoid running code on the cluster head node, a temporary instance of BioLockJ
 
 * [OtuNodeImpl](https://msioda.github.io/BioLockJ/docs/biolockj/node/OtuNodeImpl.html) methods do not need to be overridden.  
 * New [OtuNode](https://msioda.github.io/BioLockJ/docs/biolockj/node/OtuNode.html) implementations should call existing methods from their constructor.
+
+## Share your module
+
+Other users can use your module by putting the compiled class in the java classpath when they run BioLockj and using #BioModule **classname** in their config file.
+
+You can share your module as code or as a compiled class any way that you like.  The official repository for external BioLockJ modules is [blj_ext_modules](https://github.com/IvoryC/blj_ext_modules).  Each module has a folder at the top level of the repository and should include the java code as well a config file to test the module alone, a test file to run a multi-module pipeline that includes the module, and (where applicable) a dockerfile.
