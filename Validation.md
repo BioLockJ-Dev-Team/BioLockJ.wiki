@@ -1,6 +1,6 @@
 ## Summary
 
-[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/util/ValidationUtil.html "view javadoc") Validation checks whether the output files of a pipeline match the **_expectation_**. 
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/util/ValidationUtil.html "view javadoc") Validation checks whether the output files of a pipeline match the [**_expectation_**](../wiki/Validation#expectations). 
 
 [**Options:**](../wiki/Configuration#validation "view option descriptions")
 
