@@ -1,7 +1,18 @@
-Validation checks whether the output files of a pipeline match some **_expectation_**. 
+## Summary
+
+[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/util/ValidationUtil.html "view javadoc") Validation checks whether the output files of a pipeline match the **_expectation_**. 
+
+[**Options:**](../wiki/Configuration#validation "view option descriptions")
+
+   - *validation.compareOn* 
+   - *validation.disableValidation*
+   - *validation.expectationFile*
+   - *validation.reportOn*
+   - *validation.sizeWithinPercent*
+   - *validation.stopPipeline*
 
 The validation utility creates a table for the output of each module where it records the file name, size and md5.  If there are no _expectations_, these values are simply reported and stored in the **_validation_** folder.
-If there are _expectations_, these values are compared against the expected values and each file is reported as either PASS or FAIL.  Unless configured to always pass, the validation utility will halt the pipeline if outputs FAIL to meet expectations.
+If there are _expectations_, these values are compared against the expected values and each file is reported as either PASS or FAIL.  If `validation.stopPipeline=Y`, the validation utility will halt the pipeline if outputs FAIL to meet expectations, otherwise the result is reported and the pipeline moves forward.
 
 ## Soft Validation
 
@@ -9,6 +20,8 @@ Many components of a pipeline have the potential for tiny variation: maybe a dat
 
 
 ## Expectations
+
+Give the file path to the expectation file using `validation.expectationFile`.
 
 The expectation is usually based on a previous run of the same pipeline.
 * Maybe some software has been updated and the results are not expected to change, but you have to re-do your analysis with the latest version to appease reviewers.
@@ -19,8 +32,8 @@ The expectation is usually based on a previous run of the same pipeline.
 The expectation _can_ be set by hand. This is recommended for validation using name only, or soft validation using size only.  This is a way to prevent a pipeline from continuing after it is effectively doomed.
 
 For example:
-Maybe module 5 is a resource-intensive classifier, and modules 1-4 are processing and filtering steps.  Modules 1-4 might filter out a lot more data than you expect, leaving some files tiny or even removed; such that you don't want to move forward with module 5 until you've made adjustments to the earlier modules.
-You might want to create an expectation file for module 4, that just lists the names of the files and their pre-filtering file size (in bytes), and set `validation.sizeWithinPercent=80`.  With this, the pipeline will halt if any of those files are not in the output or if any of them have been reduced by more than 80%.
+Maybe module 5 is a resource-intensive classifier, and modules 1-4 are processing and filtering steps ending with the SeqFileValidator.  Modules 1-4 might filter out a lot more data than you expect, leaving some files tiny or even removed; such that you don't want to move forward with module 5 until you've made adjustments to the earlier modules.
+You could create an expectation file for module 4, that just lists the names of the files and their pre-filtering file size (in bytes), and set `validation.sizeWithinPercent=80` and `SeqFileValidator.stopPipeline=Y`.  With this, the pipeline will stop if any of those files are not in the output or if any of them have been reduced by more than 80%.
 The output file names are predictable if you've ever seen output from that module before. And the file format is simple:
 
 The expectation file is a tab-delimited table.  
