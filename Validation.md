@@ -42,7 +42,7 @@ The first column (labeled "name") gives the file names.
 Optional column "size" gives the file size in bytes.  
 Optional column "md5" gives the md5 string.  
 Optional column "MATCHED_EXPECTION" is always ignored.  
-The file should no have any other columns.
+The file should not have any other columns.
 
 If the file path given for the expectation file is a _folder_, then BioLockJ assumes that a file within this folder has a name that matches the module being validated. When validating an entire pipeline, the expectation file for all modules can be passed with a single file path.  The validation folder created by a pipeline is designed to be used as this input.
 
