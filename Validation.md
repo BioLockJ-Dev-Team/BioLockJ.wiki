@@ -26,7 +26,7 @@ Many components of a pipeline have the potential for tiny variation: maybe a dat
 
 Give the file path to the expectation file using `validation.expectationFile=/path/to/saved/validation`.      
      
-This path can either point to a tab-delimited table giving the expectations for a single module, or it can point to a directory that contains the tables for multiple modules.
+This path can either point to a tab-delimited table giving the expectations for a single module, or it can point to a folder, in which case BioLockJ assumes that a file within this folder has a name that matches the module being validated. When validating an entire pipeline, the expectation file for all modules can be passed with a single file path.  The validation folder created by a pipeline is designed to be used as this input.
 
 The expectation file format is:
 
@@ -37,8 +37,6 @@ Optional column "size" gives the file size in bytes.
 Optional column "md5" gives the md5 string.  
 Optional column "MATCHED_EXPECTION" is always ignored.  
 The file should not have any other columns.
-
-If the file path given for the expectation file is a _folder_, then BioLockJ assumes that a file within this folder has a name that matches the module being validated. When validating an entire pipeline, the expectation file for all modules can be passed with a single file path.  The validation folder created by a pipeline is designed to be used as this input.
 
 ## Use cases
 
