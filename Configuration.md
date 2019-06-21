@@ -299,7 +299,7 @@ Properties are defined as name-value pairs. List-values are comma separated. Lea
 | Property| Description |
 | :--- | :--- |
 | *validation.compareOn* | Which columns in the expectation file should be used for the comparison. Options: name, size, md5. Default: use all columns in the expectation file.  |
-| *validation.disableValidation* | Turn off validation. Not validation file output is produced. Options: Y/N. default: N |
+| *validation.disableValidation* | Turn off validation. No validation file output is produced. Options: Y/N. default: N |
 | *validation.expectationFile* | File path to the table of expectations.  If a directory is given, BioLockJ will look for a file named after the module being evaluated. |
 | *validation.reportOn* | Which attributes of the file should be included in the validation report file. Options: name, size, md5  |
 | *validation.sizeWithinPercent* | What percentage difference is permitted between an output file and its expectation. Options: any positive number |
