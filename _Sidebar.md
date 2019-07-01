@@ -6,6 +6,7 @@
 [[Commands]]<br>
 [[Example Pipeline]]<br>
 [[Failure Recovery]]<br>
+[[Validation]]<br>
 [[Building Modules]]<br>
 [API](https://msioda.github.io/BioLockJ/docs)<br>
 [[FAQ]]<br>
