@@ -1,14 +1,6 @@
-# Report Package
+# Do It Yourself - DIY Package
 
-Modules in the **[biolockj.module.diy](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/package-summary.html)** package process [ParserModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/ParserModule.html) output, merge the OTU tables with the metadata, and can generate various reports and notifications.
-
-This package contains the following sub-packages:
-
-  * [[module.report.otu]] contains modules designed to produce or process otu tables.
-  * [[module.report.taxa]] contains modules designed to produce or process taxa tables.
-  * [[module.report.r]] contains modules that use R to generate statistics and/or visualizations.
-  * [[module.report.humann2]] contains modules designed to produce or process pathway tables.
-
+Modules in the DIY package 
 ---
 
 #### Email
