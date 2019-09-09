@@ -1,6 +1,6 @@
 # Report Package
 
-Modules in the **[biolockj.module.DIY](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/package-summary.html)** package process [ParserModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/ParserModule.html) output, merge the OTU tables with the metadata, and can generate various reports and notifications.
+Modules in the **[biolockj.module.diy](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/package-summary.html)** package process [ParserModule](https://msioda.github.io/BioLockJ/docs/biolockj/module/implicit/parser/ParserModule.html) output, merge the OTU tables with the metadata, and can generate various reports and notifications.
 
 This package contains the following sub-packages:
 
