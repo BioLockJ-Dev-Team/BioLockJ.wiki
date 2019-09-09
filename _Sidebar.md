@@ -60,4 +60,5 @@
 [R_PlotOtus](module.report.r#R_PlotOtus)<br>
 [R_PlotPvalHistograms](module.report.r#R_PlotPvalHistograms)<br>
 
+**[DIY](../wiki/module.implicit)**<br>
 **[Implicit Modules](../wiki/module.implicit)**<br>
