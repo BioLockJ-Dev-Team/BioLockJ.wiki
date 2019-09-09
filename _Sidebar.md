@@ -39,6 +39,7 @@
 **[*general*](module.report)**<br>
 [Email](../wiki/module.report#Email)<br>
 [JsonReport](module.report#JsonReport)<br>
+[GenMod] 
 **[*for otu tables*](module.report.otu)**<br>
 [CompileOtuCounts](../wiki/module.report.otu#CompileOtuCounts)<br>
 [RarefyOtuCounts](../wiki/module.report.otu#RarefyOtuCounts)<br>
