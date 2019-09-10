@@ -1,5 +1,3 @@
-## Install BioLockJ
-
 #### 1. Download the [latest release](https://github.com/msioda/BioLockJ/releases/latest) & unpack the tarball.
 
         > tar -zxf BioLockJ-1.2.0-beta
