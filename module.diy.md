@@ -1,21 +1,17 @@
 # Do It Yourself - DIY Package
-
-Modules in the DIY package 
+DIY package 
 ---
-
+Modules in the DIY package allows for users freedom to customize BioLockJ to fit their needs. 
 #### GenMod
-`#BioModule biolockj.module.report.Email`
+`#BioModule biolockj.module.diy`
 
-[**Description:**](https://msioda.github.io/BioLockJ/docs/biolockj/module/report/Email.html "view javadoc")  Notify user pipeline is complete by emailing out the pipeline summary.
+Description: Allows user to add external scripts into the BioLockJ pipeline.
 
 [**Options:**](../wiki/Configuration#mail "view option descriptions")
 
-   - *mail.encryptedPassword* 
-   - *mail.from*
-   - *mail.smtp.auth*
-   - *mail.smtp.host*
-   - *mail.smtp.port*
-   - *mail.smtp.starttls.enable*
-   - *mail.to*
+   - *genMod.launcher* 
+   - *genMod.param*
+   - *genMod.scriptPath*
+
 
 ---
