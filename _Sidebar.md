@@ -61,6 +61,6 @@
 [R_PlotPvalHistograms](module.report.r#R_PlotPvalHistograms)<br>
 
 **[DIY](../wiki/module.DIY)**<br>
-[GenMod](../wiki/GenMod)<br>
+[GenMod](../wiki/module.DIY#GenMod)<br>
 
 **[Implicit Modules](../wiki/module.implicit)**<br>
