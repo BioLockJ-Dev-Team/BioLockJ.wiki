@@ -7,7 +7,7 @@ Modules in the DIY package allows for users freedom to customize BioLockJ to fit
 
 Description: Allows user to add external scripts into the BioLockJ pipeline.
 
-[**Options:**](../wiki/Configuration#mail "view option descriptions")
+[**Options:**](../wiki/Configuration#GenMod "view option descriptions")
 
    - *genMod.launcher* 
    - *genMod.param*
