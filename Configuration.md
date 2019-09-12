@@ -97,6 +97,13 @@ Properties are defined as name-value pairs. List-values are comma separated. Lea
 | *exe.vsearch* | Define executable vsearch command, if default "vsearch" is not included in your $PATH |
 | *exe.vsearchParams* | Optional vsearch parameters |
 
+#### [GenMod](../wiki/module.DIY#GenMod)
+| Property| Description |
+| :--- | :--- |
+| *genMod.launcher* | Define executable language command if it is not included in your $PATH  |
+| *genMod.param* | Any parameters that is needed for user's script |
+| *genMod.scriptPath* | Path where user script is stored |
+
 #### [humann2](../wiki/module.classifier.wgs#humann2classifier)
 | Property| Description |
 | :--- | :--- |
