@@ -1,5 +1,5 @@
 
-Please the user guide for our latest stable version here:
+Please see the user guide for our latest stable version here:
 
 https://biolockj-dev-team.github.io/BioLockJ/
 
